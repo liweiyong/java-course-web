@@ -1,0 +1,90 @@
+/* ============================================================
+   配套文档页统一外壳（学习指南 / 附录 A-J / 源码）
+   与主站共享设计令牌，深色模式下正文区保持浅色纸张以确保可读
+   ============================================================ */
+:root {
+  --doc-primary: #2563eb;
+  --doc-primary-dark: #1d4ed8;
+  --doc-accent: #06b6d4;
+  --doc-ink: #0f172a;
+  --doc-ink-2: #475569;
+  --doc-line: #e2e8f0;
+  --doc-surface: #fff;
+  --doc-shell: #f1f5f9;
+  --doc-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
+}
+[data-theme="dark"] {
+  --doc-primary: #60a5fa;
+  --doc-primary-dark: #93c5fd;
+  --doc-accent: #22d3ee;
+  --doc-ink: #e8eef8;
+  --doc-ink-2: #9fb0c6;
+  --doc-line: #263349;
+  --doc-surface: #151b2a;
+  --doc-shell: #0a1120;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--doc-shell); color: var(--doc-ink); font-family: var(--doc-font); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 统一顶栏 */
+.doc-top { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; gap: 14px; height: 60px; max-width: 1120px; margin: 0 auto; padding: 0 24px; background: color-mix(in srgb, var(--doc-shell) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.doc-back { display: inline-flex; align-items: center; gap: 7px; flex: none; font-size: 12.5px; font-weight: 600; color: var(--doc-ink-2); background: var(--doc-surface); border: 1px solid var(--doc-line); border-radius: 10px; padding: 8px 13px; box-shadow: 0 1px 2px rgba(16,24,40,.04); transition: color .2s, border-color .2s; }
+.doc-back:hover { color: var(--doc-primary); border-color: var(--doc-primary); }
+.doc-back svg { width: 15px; height: 15px; }
+.doc-top-title { font-size: 13.5px; font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.doc-quick { margin-left: auto; display: flex; gap: 4px; }
+.doc-quick a { font-size: 12px; font-weight: 600; color: var(--doc-ink-2); padding: 7px 12px; border-radius: 9px; transition: color .2s, background .2s; }
+.doc-quick a:hover { color: var(--doc-primary); background: var(--doc-surface); }
+.doc-theme { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--doc-line); background: var(--doc-surface); color: var(--doc-ink-2); transition: color .2s, border-color .2s; }
+.doc-theme:hover { color: var(--doc-primary); border-color: var(--doc-primary); }
+.doc-theme svg { width: 18px; height: 18px; }
+.doc-theme .ic-moon { display: none; }
+[data-theme="dark"] .doc-theme .ic-sun { display: none; }
+[data-theme="dark"] .doc-theme .ic-moon { display: block; }
+
+/* 正文纸张：与原页面样式隔离，浅底深字始终可读 */
+.doc-body { max-width: 1120px; margin: 0 auto 40px; background: #fff; border: 1px solid var(--doc-line); border-radius: 20px; box-shadow: 0 12px 36px rgba(15,23,42,.07); overflow: hidden; }
+[data-theme="dark"] .doc-body { border-color: #263349; box-shadow: 0 12px 36px rgba(0,0,0,.3); }
+.doc-body .wrap { max-width: 1040px; }
+.doc-body .hero, .doc-body .toc, .doc-body .sec { border-radius: 0; }
+/* hero 导语配色：两份文档均为深蓝渐变背景，统一使用浅色文字保证对比度。
+   内嵌原教材 CSS 在 docs.css 之后加载，这里用高优先级覆盖。 */
+.doc-body[data-doc="appendix"] .hero .lead,
+.doc-body[data-doc="appendix"] .hero p,
+.doc-body[data-doc="appendix"] .hero .sub,
+.doc-body[data-doc="guide"] .hero .lead,
+.doc-body[data-doc="guide"] .hero p,
+.doc-body[data-doc="guide"] .hero .sub { color: rgba(255,255,255,.94) !important; }
+.doc-body[data-doc="appendix"] .hero b,
+.doc-body[data-doc="appendix"] .hero strong,
+.doc-body[data-doc="guide"] .hero b,
+.doc-body[data-doc="guide"] .hero strong { color: #fff !important; }
+.doc-body[data-doc="guide"] .hero .sub code {
+  color: #fff !important;
+  background: rgba(255,255,255,.18) !important;
+  border: 1px solid rgba(255,255,255,.26);
+}
+
+/* 统一页脚 */
+.doc-foot { border-top: 1px solid var(--doc-line); background: var(--doc-surface); }
+.doc-foot-in { max-width: 1120px; margin: 0 auto; padding: 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--doc-ink-2); }
+.doc-foot-in b { font-weight: 750; color: var(--doc-ink); }
+
+@media (max-width: 720px) {
+  .doc-top { padding: 0 12px; gap: 9px; }
+  .doc-top-title { font-size: 12px; }
+  .doc-quick { display: none; }
+  .doc-body { border-radius: 14px; margin-inline: 10px; }
+  .doc-foot-in { padding: 20px 14px; }
+}
+@media print {
+  .doc-top, .doc-foot, .doc-theme { display: none !important; }
+  .doc-body { border: 0; box-shadow: none; margin: 0; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

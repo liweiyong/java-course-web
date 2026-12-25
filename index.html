@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="《Java程序设计》课程教学网 · 28 章 · 192 学时 · 159 个教学任务" />
+  <title>Java 程序设计 · 课程教学网</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ========== 图标库（内联 SVG，零外链依赖） ========== -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M6 16V8a4 4 0 0 1 4-4h5"/><path d="M18 8v8a4 4 0 0 1-4 4H9"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9V3z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  </svg>
+
+  <!-- ========== 顶部导航 ========== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true"><svg><use href="#i-layers"/></svg></span>
+        <span class="brand-text">Java <small>程序设计</small></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="#overview">课程概览</a>
+        <a href="#features">课程特色</a>
+        <a href="#chapters">章节目录</a>
+        <a href="#ai-lab">AI 加油站</a>
+        <a href="#resources">配套资源</a>
+        <a href="#path">学习路径</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="切换深浅主题" title="切换主题">
+          <svg class="icon-sun"><use href="#i-sun"/></svg>
+          <svg class="icon-moon"><use href="#i-moon"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm nav-cta" href="#chapters">开始学习<svg class="i-xs"><use href="#i-arrow"/></svg></a>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="打开菜单" aria-expanded="false">
+          <svg class="icon-menu"><use href="#i-menu"/></svg>
+          <svg class="icon-close"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== Hero 主视觉 ========== -->
+    <section class="hero" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="grid-lines" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy reveal">
+          <span class="badge"><span class="badge-dot"></span>2026 全新体系 · 28 章 · 192 学时</span>
+          <h1>从零开始<br /><span class="gradient-text">写好 Java 程序</span></h1>
+          <p class="hero-lead">面向零基础学习者的任务驱动式课程。JDK 17 + IntelliJ IDEA + AI 辅助，跟着做、跟着练，一步一步做出能运行的真实项目。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#chapters">免费开始学习<svg class="i-sm"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-outline btn-lg" href="#ai-lab"><svg class="i-sm"><use href="#i-spark"/></svg>了解 AI 加油站</a>
+          </div>
+          <div class="hero-proof">
+            <div class="avatars" aria-hidden="true"><span>L</span><span>H</span><span>M</span><span>+</span></div>
+            <div class="proof-text"><strong>9</strong> 大模块阶梯递进 <span class="sep">·</span> <strong>159</strong> 个教学任务</div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="visual-halo"></div>
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-bar"><span>9:41</span><span class="phone-dots"><i></i><i></i><i></i></span></div>
+              <div class="phone-title">我的学习</div>
+              <div class="phone-progress">
+                <div class="pp-top"><span>本周学习目标</span><b>68%</b></div>
+                <div class="pp-bar"><i></i></div>
+              </div>
+              <div class="phone-cards">
+                <div class="pcard"><span class="pcard-ico blue"><svg><use href="#i-code"/></svg></span><span class="pcard-lines"><i></i><i></i></span></div>
+                <div class="pcard"><span class="pcard-ico cyan"><svg><use href="#i-spark"/></svg></span><span class="pcard-lines"><i></i><i></i></span></div>
+                <div class="pcard"><span class="pcard-ico purple"><svg><use href="#i-book"/></svg></span><span class="pcard-lines"><i></i><i></i></span></div>
+              </div>
+              <div class="phone-tabbar"><i class="on"></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="float-card fc-code">
+            <div class="fc-head"><i></i><i></i><i></i></div>
+            <pre><span class="c-key">public class</span> <span class="c-name">HelloJava</span> {
+  <span class="c-key">public static void</span> <span class="c-fn">main</span>(String[] args) {
+    System.out.<span class="c-fn">println</span>(<span class="c-str">"Hello, Java!"</span>);
+  }
+}</pre>
+          </div>
+          <div class="float-card fc-badge"><span class="fcb-ico"><svg><use href="#i-check"/></svg></span><span><b>第 5 章已完成</b><small>继续第 6 章 →</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 数据概览 ========== -->
+    <section class="stats" id="overview">
+      <div class="container stats-grid">
+        <div class="stat reveal"><div class="stat-num">28<span>章</span></div><div class="stat-label">体系化课程章节</div></div>
+        <div class="stat reveal"><div class="stat-num">192<span>课时</span></div><div class="stat-label">理论＋实训一体化教学</div></div>
+        <div class="stat reveal"><div class="stat-num">159<span>+</span></div><div class="stat-label">贯穿全书的教学任务</div></div>
+        <div class="stat reveal"><div class="stat-num">AI<span> 助学</span></div><div class="stat-label">Qoder ＋ DeepSeek 双 AI</div></div>
+      </div>
+    </section>
+
+    <!-- ========== 课程特色 ========== -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">WHY THIS COURSE</span>
+          <h2>为零基础设计，为真实岗位负责</h2>
+          <p>192 学时、9 大模块、28 章、159 个教学任务——把时间留给能上手的能力，而不是一味追"全"。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <span class="feature-icon tone-1"><svg><use href="#i-book"/></svg></span>
+            <h3>零基础起步</h3>
+            <p>面向高职计算机类专业，从 JDK 17 安装、环境变量配置与第一个控制台程序讲起，每一步都踩在前一步的基石上。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon tone-2"><svg><use href="#i-play"/></svg></span>
+            <h3>任务驱动，做中学</h3>
+            <p>159 个教学任务贯穿全书，每章按"目标—导入—储备—实施—实训—AI—小结—习题"8 段式组织，学一个知识点就交付一个能运行的作品。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon tone-3"><svg><use href="#i-code"/></svg></span>
+            <h3>双 AI 全程陪跑</h3>
+            <p>Qoder 管编码期、DeepSeek 管答疑期；每章专设"AI 加油站"，看不懂的代码、调不通的报错都有人搭把手。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon tone-4"><svg><use href="#i-layers"/></svg></span>
+            <h3>一条工具链走到底</h3>
+            <p>JDK 17 + IntelliJ IDEA + Maven + Git + SQLite + MyBatis + JavaFX，配套全书代码可直接编译运行，少折腾环境。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon tone-5"><svg><use href="#i-route"/></svg></span>
+            <h3>九大模块，阶梯递进</h3>
+            <p>语言基础 → 流程与容器 → 面向对象 → 文件与算法 → 数据库持久化 → 并发与网络 → JavaFX 桌面 → 三大综合实战，循序渐进。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon tone-6"><svg><use href="#i-check"/></svg></span>
+            <h3>学完就能上手</h3>
+            <p>学生信息管理、图书借阅、AI 智能问答小助手三个完整项目收口，附录 A–J 速查册与全书源码随手可取。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 章节目录 ========== -->
+    <section class="section section-alt" id="chapters">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <span class="eyebrow">COURSE CHAPTERS</span>
+            <h2>28 章，循序渐进</h2>
+            <p>点击任意章节，进入教材原文与小节目录。</p>
+          </div>
+          <div class="tabs" id="chapterTabs" role="tablist" aria-label="章节筛选">
+            <button class="tab active" role="tab" aria-selected="true" data-filter="all">全部</button>
+            <button class="tab" role="tab" aria-selected="false" data-filter="basic">上篇 · 语言基础</button>
+            <button class="tab" role="tab" aria-selected="false" data-filter="advanced">下篇 · 进阶开发</button>
+            <button class="tab" role="tab" aria-selected="false" data-filter="project">综合实战</button>
+          </div>
+        </div>
+        <div class="chapter-grid" id="chapterGrid"><!-- 由 main.js 渲染 --></div>
+      </div>
+    </section>
+
+    <!-- ========== AI 加油站 ========== -->
+    <section class="section ai-section" id="ai-lab">
+      <div class="container ai-inner">
+        <div class="ai-copy reveal">
+          <span class="eyebrow eyebrow-light">AI 加油站</span>
+          <h2>你的 24 小时<br />编程助教</h2>
+          <p>把 AI 变成学习伙伴：看不懂的代码让它解释，写不出的功能让它给思路，编译报错了还能帮你定位真正的原因。</p>
+          <ul class="ai-list">
+            <li><svg><use href="#i-check"/></svg>代码逐行讲解，把抽象概念讲明白</li>
+            <li><svg><use href="#i-check"/></svg>启发式提问，引导你自己找到答案</li>
+            <li><svg><use href="#i-check"/></svg>即时纠错，定位报错背后的真实原因</li>
+            <li><svg><use href="#i-check"/></svg>结合当前章节，答完直接给下一步动作</li>
+          </ul>
+          <a class="btn btn-light btn-lg" href="ai-lab.html">进入 AI 加油站<svg class="i-sm"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="chat-card reveal" aria-hidden="true">
+          <div class="chat-head"><span class="chat-avatar"><svg><use href="#i-spark"/></svg></span><span><b>AI 助学助手</b><small>在线 · 随时为你解答</small></span><i class="chat-status"></i></div>
+          <div class="chat-body">
+            <div class="msg msg-user">main 方法为什么要写 public static void？</div>
+            <div class="msg msg-ai">
+              <span class="ai-mini"><svg><use href="#i-spark"/></svg></span>
+              <div class="ai-bubble">
+                <p>把 <b>main</b> 想象成程序的"大门"</p>
+                <p><code>public</code> 让 JVM 能找到它，<code>static</code> 让 JVM 不必先 new 对象，<code>void</code> 表示执行完不需要返回值。</p>
+                <div class="mini-code"><span class="c-key">public static void</span> <span class="c-fn">main</span>(String[] args) { ... }</div>
+                <p class="ai-tip">试试：删掉 static 编译一次，看看 JVM 报什么错？</p>
+              </div>
+            </div>
+            <div class="chat-input"><span>继续追问...</span><i><svg><use href="#i-arrow"/></svg></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 学习路径 ========== -->
+    <section class="section" id="path">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">LEARNING PATH</span>
+          <h2>四步走，稳稳上手</h2>
+          <p>一条被验证过的学习路线，照着走就不会迷路。</p>
+        </div>
+        <div class="timeline">
+          <article class="step reveal"><div class="step-top"><span class="step-num">01</span><span class="step-line"></span></div><div class="step-body"><span class="step-tag">第一阶段 · 第 1–4 章</span><h3>打好语法基础</h3><p>搭好 JDK 17 与 IDEA，掌握变量、运算、流程控制与数组字符串。</p></div></article>
+          <article class="step reveal"><div class="step-top"><span class="step-num">02</span><span class="step-line"></span></div><div class="step-body"><span class="step-tag">第二阶段 · 第 5–13 章</span><h3>掌握面向对象</h3><p>类与对象、继承多态、集合、异常、泛型与 IO，把基本功练扎实。</p></div></article>
+          <article class="step reveal"><div class="step-top"><span class="step-num">03</span><span class="step-line"></span></div><div class="step-body"><span class="step-tag">第三阶段 · 第 14–25 章</span><h3>进阶工程能力</h3><p>SQL、JDBC、MyBatis、并发网络、Maven 与 JavaFX，让程序真正"可用"。</p></div></article>
+          <article class="step reveal"><div class="step-top"><span class="step-num">04</span><span class="step-line"></span></div><div class="step-body"><span class="step-tag">第四阶段 · 第 26–28 章</span><h3>项目实战收口</h3><p>独立完成学生信息管理、图书借阅与 AI 小助手三套完整作品。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 配套资源 ========== -->
+    <section class="section section-alt" id="resources">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">RESOURCES</span>
+          <h2>配套资源，随取随用</h2>
+          <p>学习提纲、附录 A–J 与全书源码，全部与课程内容一一对应。</p>
+        </div>
+        <div class="feature-grid">
+          <a class="feature-card reveal" href="guide.html">
+            <span class="feature-icon tone-1"><svg><use href="#i-book"/></svg></span>
+            <h3>课程学习指南</h3>
+            <p>28 章学习提纲与任务地图，讲清课程定位、9 大模块安排、8 段式学法与 159 个任务通关路径。</p>
+            <span class="res-link">打开指南 <svg class="i-xs"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="feature-card reveal" href="appendix.html">
+            <span class="feature-icon tone-2"><svg><use href="#i-layers"/></svg></span>
+            <h3>附录 A–J 速查</h3>
+            <p>Java 语法速查、常用 API、SQL 与 MyBatis 对照、常见报错排查、IDE 技巧与术语索引。</p>
+            <span class="res-link">查看附录 <svg class="i-xs"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="feature-card reveal" href="source.html">
+            <span class="feature-icon tone-3"><svg><use href="#i-code"/></svg></span>
+            <h3>全书配套源码</h3>
+            <p>按 9 大模块整理的完整 Java 工程源码，与教材"任务实施""课堂实训"环节逐一对应。</p>
+            <span class="res-link">下载源码 <svg class="i-xs"><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 结尾 CTA ========== -->
+    <section class="cta-band">
+      <div class="container cta-inner reveal">
+        <div><h2>准备好开始了吗？</h2><p>从第一章开始，今天的你就能写出能跑起来的 Java 程序。</p></div>
+        <a class="btn btn-white btn-lg" href="#top">开启学习之旅<svg class="i-sm"><use href="#i-arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 页脚 ========== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top"><span class="brand-mark"><svg><use href="#i-layers"/></svg></span><span class="brand-text">Java <small>程序设计</small></span></a>
+        <p>面向零基础学习者的任务驱动式课程门户。<br />28 章体系化内容与 AI 助学一体。</p>
+      </div>
+      <div class="footer-col"><h4>课程</h4><a href="#chapters">章节目录</a><a href="#path">学习路径</a><a href="#features">课程特色</a></div>
+      <div class="footer-col"><h4>资源</h4><a href="ai-lab.html">AI 加油站</a><a href="guide.html">学习指南</a><a href="appendix.html">附录 A–J</a><a href="source.html">配套源码</a><a href="help.html">帮助中心</a></div>
+      <div class="footer-col"><h4>关于</h4><a href="about.html">课程介绍</a><a href="about.html#team">教学团队</a><a href="about.html#contact">联系我们</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 Java 程序设计课程教学网 · <b>李维勇</b>（liwy@njcit.cn） 版权所有</span><span>Copyright © 2026 Li Weiyong (liwy@njcit.cn). All rights reserved.</span></div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="返回顶部"><svg><use href="#i-up"/></svg></button>
+
+  <script src="data/chapter-index.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>帮助中心 · Java 程序设计</title>
+<link rel="stylesheet" href="css/info.css" />
+</head>
+<body>
+<header class="info-top">
+  <a class="back" href="index.html"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>返回课程首页</a>
+  <div class="info-top-title">帮助中心<span>常见问题</span></div>
+  <button class="icon-btn" id="themeToggleInfo" type="button" aria-label="切换深浅主题" title="切换主题">
+    <svg class="ic-sun"><use href="#in-sun"/></svg><svg class="ic-moon"><use href="#in-moon"/></svg>
+  </button>
+</header>
+
+<main class="info-wrap">
+  <section class="info-hero">
+    <span class="eyebrow">HELP CENTER</span>
+    <h1>帮助中心</h1>
+    <p>课程网是零依赖的静态站点，双击 HTML 即可使用。下面是用课与功能上的常见问题。</p>
+  </section>
+
+  <section class="info-card">
+    <h2>用课与导航</h2>
+    <div class="faq"><b>怎样进入某一章的某一节？</b><p>首页点击章节卡片进入播放器；左侧只显示当前章的 8 节目录，点「切换」可选其他章，也可用「上一章 / 下一章」和右上角的翻页按钮。每节都有独立地址，例如 <code>player.html#ch3/s4</code>，可收藏直接打开。</p></div>
+    <div class="faq"><b>可以用键盘翻页吗？</b><p>可以。左右方向键切换上一节 / 下一节；在输入框里打字时不会触发翻页。</p></div>
+    <div class="faq"><b>手机上怎么用？</b><p>窄屏下左侧目录收进抽屉，点顶部菜单按钮打开；网格自动降列，内容区保持单栏。</p></div>
+  </section>
+
+  <section class="info-card">
+    <h2>代码与笔记</h2>
+    <div class="faq"><b>代码块怎么复制？</b><p>每个代码块右上角都有「复制」按钮，点击后显示「已复制」；语法高亮按教材原文保留。</p></div>
+    <div class="faq"><b>本节笔记保存在哪里？</b><p>笔记保存在当前浏览器的本地存储中，按小节独立，输入后自动保存，可导出 Markdown。换浏览器或清理浏览器数据会丢失。</p></div>
+    <div class="faq"><b>学习进度和讨论呢？</b><p>同样保存在本地浏览器。进度记录已访问的小节，讨论按小节隔离，支持发布与删除。</p></div>
+  </section>
+
+  <section class="info-card">
+    <h2>AI 加油站</h2>
+    <div class="faq"><b>本地智能体需要联网吗？</b><p>不需要。它从 28 章教材抽取的轻量索引里检索原文并标注来源，可回答概念、代码、排错与练习类问题。</p></div>
+    <div class="faq"><b>怎样接入 DeepSeek？</b><p>点 AI 加油站页右上角设置，填写 API Key（可选自定义接口地址与模型名），切到 DeepSeek 模式即可。密钥只保存在本浏览器。若浏览器从本地文件直连接口被 CORS 拦截，可改用自建代理，或把提示词复制到 DeepSeek 官方对话页。</p></div>
+  </section>
+
+  <section class="info-card">
+    <h2>其他</h2>
+    <div class="faq"><b>主题切换会记住吗？</b><p>会。深浅主题选择保存在本地，也可用 <code>?theme=dark</code> 参数直接打开深色版。</p></div>
+    <div class="faq"><b>能打印教材内容吗？</b><p>可以。播放器右上角有打印按钮，只打印当前节内容。</p></div>
+  </section>
+
+  <p class="info-foot">© 2026 Java 程序设计课程教学网 · <b>李维勇</b>（liwy@njcit.cn） 版权所有</p>
+</main>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="in-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="in-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+</svg>
+<script>
+(function () {
+  function apply() {
+    var u = /[?&]theme=(dark|light)/.exec(location.search);
+    var t = u ? u[1] : null;
+    if (!t) { try { t = localStorage.getItem('hos-theme'); } catch (e) {} }
+    document.documentElement.dataset.theme = (t === 'dark' || t === 'light') ? t : 'light';
+  }
+  apply();
+  document.getElementById('themeToggleInfo').addEventListener('click', function () {
+    var d = document.documentElement.dataset.theme === 'dark';
+    document.documentElement.dataset.theme = d ? 'light' : 'dark';
+    try { localStorage.setItem('hos-theme', d ? 'light' : 'dark'); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

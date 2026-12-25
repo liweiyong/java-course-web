@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>配套源码 · Java 程序设计</title>
+<link rel="stylesheet" href="css/docs.css" />
+<style>
+.src-hero { background: linear-gradient(135deg,#0f172a,#16264d 55%,#0e7490); border-radius: 0; color: #fff; padding: 40px 48px; }
+.src-hero .badge { display: inline-block; font-size: 12px; letter-spacing: .06em; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.32); padding: 4px 12px; border-radius: 20px; margin-bottom: 14px; }
+.src-hero h1 { font-size: 28px; margin: 0 0 8px; }
+.src-hero p { font-size: 14px; color: #cbd5e1; margin: 0; }
+.src-hero .kpis { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+.src-hero .kpi { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; padding: 10px 18px; }
+.src-hero .kpi b { font-size: 20px; }
+.src-hero .kpi span { font-size: 12px; color: #cbd5e1; margin-left: 6px; }
+.src-body { padding: 28px 48px 44px; }
+.src-body h2 { font-size: 17px; margin: 0 0 4px; padding-left: 11px; border-left: 3px solid var(--doc-primary); }
+.src-body .tip { font-size: 12.5px; color: var(--doc-ink-2); margin: 10px 0 20px; }
+.src-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.src-card { display: flex; align-items: center; gap: 12px; border: 1px solid #e4e7ec; border-radius: 12px; padding: 14px 15px; background: #fff; transition: transform .22s, box-shadow .22s, border-color .22s; }
+.src-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(15,23,42,.10); border-color: #bfdbfe; }
+.src-ico { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 10px; background: #eff6ff; color: #2563eb; }
+.src-ico svg { width: 19px; height: 19px; }
+.src-meta { min-width: 0; flex: 1; }
+.src-meta b { display: block; font-size: 13px; color: #1f2733; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.src-meta span { font-size: 11px; color: #8a94a3; }
+.src-dl { flex: none; font-size: 11.5px; font-weight: 700; color: #fff; background: #2563eb; border-radius: 8px; padding: 7px 11px; transition: background .2s; }
+.src-dl:hover { background: #1d4ed8; }
+@media (max-width: 900px) { .src-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 720px) {
+  .src-hero { padding: 30px 20px; }
+  .src-body { padding: 22px 18px 32px; }
+  .src-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="doc-top">
+  <a class="doc-back" href="index.html"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>返回课程首页</a>
+  <div class="doc-top-title">配套源码下载</div>
+  <nav class="doc-quick" aria-label="配套资源导航"><a href="guide.html">学习指南</a><a href="appendix.html">附录速查</a><a href="source.html">配套源码</a></nav>
+  <button class="doc-theme" id="themeToggleDoc" type="button" aria-label="切换深浅主题" title="切换主题"><svg class="ic-sun"><use href="#dc-sun"/></svg><svg class="ic-moon"><use href="#dc-moon"/></svg></button>
+</header>
+
+<main class="doc-body">
+  <header class="src-hero"><div class="wrap">
+    <span class="badge">教材配套 · 28 章完整代码</span>
+    <h1>全书配套源码下载</h1>
+    <p>《Java 程序设计》按 9 大模块、28 章整理的完整 Java 源码，与教材"任务实施""课堂实训"环节一一对应。JDK 17 + IntelliJ IDEA 可直接编译运行。</p>
+    <div class="kpis"><div class="kpi"><b>28</b><span>章配套源码</span></div><div class="kpi"><b>9</b><span>大模块</span></div><div class="kpi"><b>JDK 17</b><span>已编译验证</span></div><div class="kpi"><b>.zip</b><span>解压即用</span></div></div>
+  </div></header>
+  <div class="src-body">
+    <h2>按章下载</h2>
+    <p class="tip">下载单章压缩包后解压，用 IntelliJ IDEA 打开对应目录即可编译运行；也可 <a href="assets/src/Java-programming-all-code.zip" download="Java-programming-all-code.zip" style="color:var(--doc-primary);font-weight:700;text-decoration:underline;">一键下载全书代码打包</a>。</p>
+    <div class="src-grid" id="srcGrid"></div>
+  </div>
+</main>
+
+<footer class="doc-foot"><div class="doc-foot-in"><span>© 2026 Java 程序设计课程教学网 · <b>李维勇</b>（liwy@njcit.cn） 版权所有</span><span>Copyright © 2026 Li Weiyong (liwy@njcit.cn). All rights reserved.</span></div></footer>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="dc-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="dc-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="dc-zip" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 12v6M9 14h6"/></symbol>
+</svg>
+<script src="data/chapter-index.js"></script>
+<script>
+(function () {
+  var grid = document.getElementById('srcGrid');
+  var list = window.CHAPTER_INDEX || [];
+  var html = '';
+  for (var i = 0; i < list.length; i++) {
+    var n = list[i].n;
+    var num = String(n).padStart(2, '0');
+    html += '<a class="src-card" href="assets/src/ch' + num + '.zip" download="Java-Ch' + num + '.zip">' +
+      '<span class="src-ico"><svg><use href="#dc-zip"/></svg></span>' +
+      '<span class="src-meta"><b>第 ' + n + ' 章 · ' + list[i].title + '</b><span>Java-Ch' + num + '.zip</span></span>' +
+      '<span class="src-dl">下载</span></a>';
+  }
+  grid.innerHTML = html;
+
+  function apply() {
+    var u = /[?&]theme=(dark|light)/.exec(location.search);
+    var t = u ? u[1] : null;
+    if (!t) { try { t = localStorage.getItem('hos-theme'); } catch (e) {} }
+    document.documentElement.dataset.theme = (t === 'dark' || t === 'light') ? t : 'light';
+  }
+  apply();
+  var btn = document.getElementById('themeToggleDoc');
+  if (btn) btn.addEventListener('click', function () {
+    var d = document.documentElement.dataset.theme === 'dark';
+    document.documentElement.dataset.theme = d ? 'light' : 'dark';
+    try { localStorage.setItem('hos-theme', d ? 'light' : 'dark'); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

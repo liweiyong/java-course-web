@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>课程学习指南 · Java 程序设计</title>
+<link rel="stylesheet" href="css/docs.css" />
+<style>
+.doc-body{
+    --bg:#f6f7f9;
+    --card:#ffffff;
+    --line:#e2e8f0;
+    --text:#0f172a;
+    --text-2:#475569;
+    --text-3:#94a3b8;
+    --blue:#2563eb;
+    --blue-bg:#eff6ff;
+    --green:#059669;
+    --green-bg:#ecfdf5;
+    --orange:#d97706;
+    --orange-bg:#fffbeb;
+    --purple:#7c3aed;
+    --purple-bg:#f5f3ff;
+    --red:#dc2626;
+    --red-bg:#fef2f2;
+  }
+
+.doc-body *{box-sizing:border-box;}
+.doc-body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.doc-body .wrap{max-width:1080px;margin:0 auto;padding:0 20px 60px;}
+.doc-body /* ---------- Hero ---------- */
+  .hero{
+    background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#3b82f6 100%);
+    color:#fff;padding:38px 0 30px;margin-bottom:22px;
+  }
+.doc-body .hero .wrap{padding-bottom:0;}
+.doc-body .badge{
+    display:inline-block;font-size:12px;letter-spacing:.4px;
+    background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);
+    padding:3px 10px;border-radius:20px;margin-bottom:12px;
+  }
+.doc-body .hero h1{margin:0 0 8px;font-size:30px;letter-spacing:1px;}
+.doc-body .hero .sub{margin:0;color:rgba(255,255,255,.88);font-size:14px;}
+.doc-body .hero .sub code{background:rgba(255,255,255,.16);padding:1px 6px;border-radius:4px;font-size:13px;}
+.doc-body .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+.doc-body .stat{
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);
+    border-radius:10px;padding:8px 16px;min-width:92px;text-align:center;
+  }
+.doc-body .stat b{display:block;font-size:20px;line-height:1.3;}
+.doc-body .stat span{font-size:12px;color:rgba(255,255,255,.82);}
+.doc-body .actions{margin-top:18px;}
+.doc-body .actions button{
+    background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4);
+    border-radius:8px;padding:7px 16px;font-size:13px;cursor:pointer;font-family:inherit;
+  }
+.doc-body .actions button:hover{background:rgba(255,255,255,.28);}
+.doc-body /* ---------- Nav ---------- */
+  .toc{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 18px;margin-bottom:24px;
+  }
+.doc-body .toc-title{font-size:12px;color:var(--text-3);letter-spacing:1px;margin-bottom:8px;}
+.doc-body .toc-list{display:flex;flex-wrap:wrap;gap:8px;}
+.doc-body .toc-list a{
+    font-size:13px;color:var(--blue);text-decoration:none;
+    background:var(--blue-bg);border-radius:6px;padding:4px 11px;white-space:nowrap;
+  }
+.doc-body .toc-list a:hover{background:#dfe9ff;}
+.doc-body /* ---------- Part ---------- */
+  .part{margin-bottom:34px;}
+.doc-body .part-head{
+    border-radius:12px 12px 0 0;padding:16px 20px;color:#fff;
+  }
+.doc-body .p1 .part-head{background:linear-gradient(90deg,#0e7490,#0891b2);}
+.doc-body .p2 .part-head{background:linear-gradient(90deg,#065f46,#059669);}
+.doc-body .p3 .part-head{background:linear-gradient(90deg,#1e3a8a,#2563eb);}
+.doc-body .p4 .part-head{background:linear-gradient(90deg,#6d28d9,#8b5cf6);}
+.doc-body .p5 .part-head{background:linear-gradient(90deg,#b45309,#d97706);}
+.doc-body .p6 .part-head{background:linear-gradient(90deg,#9f1239,#e11d48);}
+.doc-body .part-head h2{margin:0 0 4px;font-size:19px;letter-spacing:.5px;}
+.doc-body .part-head p{margin:0;font-size:13px;color:rgba(255,255,255,.88);}
+.doc-body .part-body{
+    background:var(--card);border:1px solid var(--line);border-top:0;
+    border-radius:0 0 12px 12px;padding:18px 20px;
+  }
+.doc-body /* ---------- Chapter ---------- */
+  .chapter{margin-bottom:22px;}
+.doc-body .chapter:last-child{margin-bottom:0;}
+.doc-body .chapter > h3{
+    margin:0 0 10px;font-size:16px;color:var(--text);
+    padding-left:11px;border-left:4px solid var(--blue);
+    line-height:1.4;
+  }
+.doc-body .p1 .chapter > h3{border-left-color:#0891b2;}
+.doc-body .p2 .chapter > h3{border-left-color:#059669;}
+.doc-body .p4 .chapter > h3{border-left-color:#8b5cf6;}
+.doc-body .p5 .chapter > h3{border-left-color:#d97706;}
+.doc-body .p6 .chapter > h3{border-left-color:#e11d48;}
+.doc-body .chapter > h3 .tag{
+    font-size:11px;font-weight:400;color:var(--text-3);
+    background:#f1f3f6;border-radius:4px;padding:1px 7px;margin-left:8px;vertical-align:2px;
+  }
+.doc-body details{
+    border:1px solid var(--line);border-radius:8px;margin-bottom:7px;background:#fcfcfd;
+  }
+.doc-body details[open]{background:#fff;}
+.doc-body summary{
+    cursor:pointer;padding:8px 12px;font-size:13.5px;font-weight:600;color:#2b3646;
+    list-style:none;position:relative;padding-left:28px;border-radius:8px;
+  }
+.doc-body summary::-webkit-details-marker{display:none;}
+.doc-body summary::before{
+    content:"▸";position:absolute;left:11px;top:8px;color:var(--text-3);
+    font-size:12px;transition:transform .15s;
+  }
+.doc-body details[open] > summary::before{transform:rotate(90deg);color:var(--blue);}
+.doc-body summary:hover{background:#f2f5fa;}
+.doc-body details > ul{margin:0 0 4px;padding:2px 18px 10px 34px;}
+.doc-body details > ul li{
+    color:var(--text-2);font-size:13px;margin:2px 0;
+  }
+.doc-body details > ul li::marker{color:#b9c2cf;}
+.doc-body /* ---------- Tip box ---------- */
+  .tipbox{
+    border-radius:8px;padding:10px 14px;font-size:13px;margin-top:12px;
+    border-left:4px solid var(--orange);background:var(--orange-bg);color:#7c4a03;
+  }
+.doc-body .tipbox b{color:#92400e;}
+.doc-body .tipbox code{
+    background:rgba(255,255,255,.7);border-radius:3px;padding:0 4px;font-size:12.5px;
+  }
+.doc-body /* ---------- Table ---------- */
+  table{
+    width:100%;border-collapse:collapse;background:#fff;font-size:13px;
+    border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:10px 0 4px;
+  }
+.doc-body th{background:#f2f5fa;color:#334155;font-weight:600;text-align:left;}
+.doc-body th{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top;}
+.doc-body td{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top;}
+.doc-body tr:last-child td{border-bottom:0;}
+.doc-body td code{background:#f1f3f6;border-radius:3px;padding:1px 5px;font-size:12.5px;}
+.doc-body /* ---------- Footer ---------- */
+  footer{
+    text-align:center;color:var(--text-3);font-size:12.5px;
+    padding:26px 0 10px;border-top:1px solid var(--line);margin-top:10px;
+  }
+@media (max-width:640px){.doc-body .hero h1{font-size:23px;}
+.doc-body .part-body{padding:14px;}
+.doc-body details > ul{padding-left:26px;}
+
+  }
+@media print{.doc-body{background:#fff;font-size:11.5pt}
+.doc-body .hero{background:#1e3a8a !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.doc-body .actions{display:none;}
+.doc-body .toc{display:none;}
+.doc-body details{border:0;background:#fff;break-inside:avoid;}
+.doc-body .chapter{break-inside:avoid;}
+.doc-body .part-head{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+
+  }
+
+
+</style>
+</head>
+<body>
+<header class="doc-top">
+  <a class="doc-back" href="index.html"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>返回课程首页</a>
+  <div class="doc-top-title">课程学习指南 · Java 程序设计</div>
+  <nav class="doc-quick" aria-label="配套资源导航">
+    <a href="guide.html">学习指南</a><a href="appendix.html">附录速查</a><a href="source.html">配套源码</a>
+  </nav>
+  <button class="doc-theme" id="themeToggleDoc" type="button" aria-label="切换深浅主题" title="切换主题">
+    <svg class="ic-sun"><use href="#dc-sun"/></svg><svg class="ic-moon"><use href="#dc-moon"/></svg>
+  </button>
+</header>
+<main class="doc-body" data-doc="guide">
+
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">三级目录 · 章 → 节 → 知识点</div>
+    <h1>Java 系统学习提纲</h1>
+    <p class="sub">面向零基础学习者的完整知识地图 ｜ 覆盖语言基础 · 进阶底层 · 核心应用 ｜ <b>不涉及 Java Web</b><br>
+      环境与工具：<code>IntelliJ IDEA</code> · <code>Qoder CN</code>（智能编程助手） · <code>DeepSeek</code>（AIGC 辅助）</p>
+    <div class="stats">
+      <div class="stat"><b>6</b><span>大部分</span></div>
+      <div class="stat"><b>28</b><span>章（另附 3 组附录）</span></div>
+      <div class="stat"><b class="c-sec">—</b><span>节</span></div>
+      <div class="stat"><b class="c-pt">—</b><span>知识点</span></div>
+    </div>
+    <div class="actions"><button id="toggleAll">全部折叠</button></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+
+
+<!-- ================= 第一部分 ================= -->
+<section class="part p1" id="p1">
+  <div class="part-head">
+    <h2>第一部分 · 环境与工具链</h2>
+    <p>先把「兵器」配齐：JDK + IDEA + 构建工具 + AI 助手 + 版本控制。环境不折腾明白，后面每一步都是坑。</p>
+  </div>
+  <div class="part-body">
+
+    <article class="chapter">
+      <h3>第 1 章 开发环境与工具链搭建<span class="tag">建议 1 周</span></h3>
+
+      <details open><summary>1.1 JDK 获取与版本选择</summary>
+        <ul>
+          <li>Java 版本演进与 LTS 概念：JDK 8 / 11 / 17 / 21 / 25 的定位与差异</li>
+          <li>初学者选型建议：直接上 JDK 17（LTS + 语法现代 + 生态兼容好）</li>
+          <li>Oracle JDK 与 OpenJDK 的关系、授权变更（BCL → NFTC）</li>
+          <li>主流发行版对比：Temurin、Zulu、Corretto、Liberica、毕昇 JDK</li>
+          <li>下载、安装与目录结构认知（bin / conf / lib / jmods / include）</li>
+          <li>环境变量配置：JAVA_HOME、PATH、CLASSPATH（Windows 与 macOS 差异）</li>
+          <li>多 JDK 共存与一键切换（IDEA 内切换、jenv / SDKMAN!）</li>
+          <li>安装验证：<code>java -version</code>、<code>javac -version</code>、<code>java -XshowSettings:properties -version</code></li>
+        </ul>
+      </details>
+
+      <details open><summary>1.2 IntelliJ IDEA 安装与基础配置</summary>
+        <ul>
+          <li>Community 与 Ultimate 的功能差异、下载与安装</li>
+          <li>首次启动向导：主题、字体、快捷键方案（Keymap）</li>
+          <li>必改设置：文件编码统一 UTF-8、自动导包、行分隔符、Tab 策略</li>
+          <li>必备快捷键：<code>Shift+Shift</code> 全局搜索、<code>Alt+Enter</code> 快速修复、<code>Alt+Insert</code> 生成代码、<code>Shift+F6</code> 重命名、<code>Ctrl/Cmd+Shift+T</code> 生成测试</li>
+          <li>Project Structure：Project SDK、Language Level、Modules、Libraries、Artifacts</li>
+          <li>编译输出目录与 Target bytecode version 的对应关系</li>
+          <li>推荐插件：Maven Helper、Lombok、SonarLint、GitToolBox、Rainbow Brackets</li>
+          <li>Live Templates 与 Postfix Completion（<code>sout</code>、<code>psvm</code>、<code>.for</code>）</li>
+          <li>常用面板：Project / Structure / Terminal / Problems / Services / Git</li>
+        </ul>
+      </details>
+
+      <details open><summary>1.3 IDEA 调试（Debug）核心技能</summary>
+        <ul>
+          <li>Run/Debug Configurations：程序参数、VM options、工作目录、环境变量</li>
+          <li>断点全家桶：行断点、条件断点、异常断点、方法断点、字段断点</li>
+          <li>Debugger 面板：Variables、Watches、Frames、Threads、Evaluate Expression</li>
+          <li>单步执行：Step Over / Into / Out、Force Step Into、Run to Cursor、Drop Frame</li>
+          <li>多线程调试与线程切换、远程调试（JDWP 参数）</li>
+          <li>与 JUnit 结合：单测断点调试、失败用例定位</li>
+          <li>性能观测：CPU/内存 Profiler、JFR 录制与火焰图初步</li>
+        </ul>
+      </details>
+
+      <details open><summary>1.4 智能编程助手 Qoder CN 的使用姿势</summary>
+        <ul>
+          <li>插件安装、账号登录与能力面板概览</li>
+          <li>代码补全与行内建议：哪些场景值得采纳、哪些要拒绝</li>
+          <li>代码解释：选中代码 → 让 AI 用中文逐行讲清逻辑</li>
+          <li>生成注释与 Javadoc、生成有意义的变量名/方法名</li>
+          <li>一键生成单元测试并直接运行验证</li>
+          <li>局部重构：提取方法、抽取变量、优化嵌套、消除重复代码</li>
+          <li>代码评审（Code Review）：发现空指针风险、资源未释放、并发隐患</li>
+          <li>贴报错堆栈，让 AI 定位根因并给修复建议</li>
+          <li>使用边界：AI 生成代码必须自己读懂 + 跑通，不做黑盒复制</li>
+        </ul>
+      </details>
+
+      <details open><summary>1.5 DeepSeek 辅助 Java 学习的高效用法</summary>
+        <ul>
+          <li>提问范式：背景 + 目标 + 约束（Java 版本）+ 期望输出格式</li>
+          <li>让 AI 把报错堆栈翻译成「现象 → 根因 → 修复代码 → 避坑」</li>
+          <li>生成分层练习题与参考答案，并要求给出讲解</li>
+          <li>生成对比表（如 ArrayList vs LinkedList、抽象类 vs 接口）</li>
+          <li>代码审查与性能优化建议、重构方案优缺点对比</li>
+          <li>让 AI 扮演面试官出题并逐题点评</li>
+          <li>「不许编 API」约束：要求标注 JDK 版本并给可运行代码</li>
+          <li>风险控制：AI 存在幻觉与过时 API，最终以官方文档/实测为准</li>
+        </ul>
+      </details>
+
+      <details open><summary>1.6 构建工具 Maven 入门</summary>
+        <ul>
+          <li>Maven 的作用：依赖管理 + 标准化构建 + 生命周期</li>
+          <li>安装与 <code>settings.xml</code> 配置：本地仓库、阿里云镜像、JDK 版本</li>
+          <li>IDEA 创建 Maven 工程与标准目录约定（src/main/java、src/test/java、resources）</li>
+          <li><code>pom.xml</code> 最小骨架：groupId / artifactId / version / packaging</li>
+          <li>声明第一个依赖并从中央仓库自动下载</li>
+          <li>依赖下载慢/失败的排查思路（镜像、代理、本地仓库残留）</li>
+          <li>Gradle 与 Maven 的差异与选型建议</li>
+        </ul>
+      </details>
+
+      <details open><summary>1.7 版本控制与协作基础（Git + IDEA）</summary>
+        <ul>
+          <li>Git 核心概念：工作区 / 暂存区 / 本地仓库 / 远程仓库</li>
+          <li>高频命令：init、clone、add、commit、push、pull、status、log、diff</li>
+          <li>分支模型：branch、checkout/switch、merge、rebase 基础</li>
+          <li>冲突产生的原理与 IDEA 三栏合并工具解决冲突</li>
+          <li><code>.gitignore</code> 规范：target/、.idea/、*.iml、*.log</li>
+          <li>远程托管：GitHub / Gitee 仓库创建与 SSH 密钥配置</li>
+          <li>Commit 信息规范（Conventional Commits）与 Pull Request 流程</li>
+        </ul>
+      </details>
+
+      <div class="tipbox">
+        <b>工具实践：</b>用 <code>DeepSeek</code> 生成「环境搭建检查清单」逐项核对；JDK 装完后把 <code>java -version</code> 输出贴给 <code>Qoder CN</code>，让它确认版本与 Language Level 是否匹配。
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= 第二部分 ================= -->
+<section class="part p2" id="p2">
+  <div class="part-head">
+    <h2>第二部分 · Java 语言基础</h2>
+    <p>语法地基。这部分不追求「背下来」，而追求「写得出、跑得通、错得明白」。每学一节，必须在 IDEA 里手敲一遍示例。</p>
+  </div>
+  <div class="part-body">
+
+    <article class="chapter">
+      <h3>第 2 章 Java 语言概述与运行机制<span class="tag">建议 3 天</span></h3>
+      <details open><summary>2.1 Java 技术体系与生态定位</summary>
+        <ul>
+          <li>Java SE / Java EE(现 Jakarta EE) / Java ME 的划分</li>
+          <li>JDK、JRE、JVM 三者的包含关系与职责边界</li>
+          <li>Java 的典型应用领域：后端服务、大数据、Android、桌面工具</li>
+          <li>Java 语言特点：面向对象、跨平台、强类型、自动内存管理</li>
+        </ul>
+      </details>
+      <details open><summary>2.2 编译与运行机制</summary>
+        <ul>
+          <li>完整链路：<code>.java</code> → <code>javac</code> → <code>.class</code> 字节码 → JVM 执行</li>
+          <li>字节码与类文件结构初步印象（魔数、常量池、方法表）</li>
+          <li>「一次编写，到处运行」的实现原理：JVM 屏蔽操作系统差异</li>
+          <li>解释执行与 JIT 即时编译的配合（热点代码优化）</li>
+          <li>类加载过程的四个阶段粗览：加载 → 链接 → 初始化 → 使用</li>
+        </ul>
+      </details>
+      <details open><summary>2.3 第一个 Java 程序</summary>
+        <ul>
+          <li>HelloWorld 的两种写法：命令行 javac/java 与 IDEA 直接运行</li>
+          <li>程序结构拆解：package、import、class、main 方法签名</li>
+          <li>public class 与文件名一致的强制规则、一个文件多个类</li>
+          <li>编译期错误与运行期错误的区别（各造一个例子）</li>
+          <li>命令行运行时的 classpath 概念初体验</li>
+        </ul>
+      </details>
+      <details open><summary>2.4 编码规范与注释</summary>
+        <ul>
+          <li>命名规范：包名全小写、类名大驼峰、方法/变量小驼峰、常量全大写下划线</li>
+          <li>注释三类：单行 <code>//</code>、多行 <code>/* */</code>、文档注释 <code>/** */</code></li>
+          <li>Javadoc 标签：@author、@param、@return、@throws、@since、@see</li>
+          <li>阿里巴巴 Java 开发手册必读条目（命名、常量、集合、并发）</li>
+          <li>代码可读性：缩进 4 空格、方法长度、嵌套层级、空行分组</li>
+          <li>生成 Javadoc 文档并在浏览器中查看</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 3 章 变量、数据类型与运算符<span class="tag">建议 4 天</span></h3>
+      <details open><summary>3.1 标识符、关键字与变量</summary>
+        <ul>
+          <li>标识符命名规则与非法标识符判断</li>
+          <li>关键字与保留字清单、字面量（literal）概念</li>
+          <li>变量三要素：数据类型、变量名、初始值</li>
+          <li>成员变量 vs 局部变量 vs 静态变量（默认值差异）</li>
+          <li>变量的作用域与生命周期</li>
+        </ul>
+      </details>
+      <details open><summary>3.2 八种基本数据类型</summary>
+        <ul>
+          <li>整数型：byte / short / int / long（取值范围与内存占用）</li>
+          <li>浮点型：float / double（IEEE 754、精度问题本质）</li>
+          <li>字符型 char 与 Unicode 编码、转义字符</li>
+          <li>布尔型 boolean（JVM 中的实际存储）</li>
+          <li>字面量后缀 <code>L</code> / <code>f</code> / <code>d</code>、进制表示（0b / 0 / 0x / 下划线分隔）</li>
+          <li>int 溢出实验与 long 的正确写法</li>
+        </ul>
+      </details>
+      <details open><summary>3.3 类型转换与精度</summary>
+        <ul>
+          <li>自动类型提升（小 → 大）与运算中的提升规则</li>
+          <li>强制类型转换的语法与溢出/截断风险</li>
+          <li>浮点精度陷阱：<code>0.1 + 0.2 != 0.3</code> 的原因</li>
+          <li>BigDecimal / BigInteger 解决精度与超范围问题</li>
+          <li>BigDecimal 的 equals 与 compareTo 差异（scale 陷阱）</li>
+          <li>金额计算规范：禁止 double，统一 BigDecimal + 指定位数舍入模式</li>
+        </ul>
+      </details>
+      <details open><summary>3.4 包装类与自动装箱拆箱</summary>
+        <ul>
+          <li>八种基本类型对应的包装类</li>
+          <li>装箱与拆箱的定义与触发场景</li>
+          <li>Integer 缓存机制：-128 ~ 127 的 <code>==</code> 陷阱</li>
+          <li>包装类的 valueOf / parseXxx / xxxValue 常用方法</li>
+          <li>空包装类拆箱导致 NPE 的典型场景</li>
+          <li>三元运算符中的自动拆箱陷阱</li>
+        </ul>
+      </details>
+      <details open><summary>3.5 运算符全解</summary>
+        <ul>
+          <li>算术运算符：+ - * / % ++ --（前置与后置的区别）</li>
+          <li>赋值运算符与复合赋值（隐式强制转换）</li>
+          <li>比较运算符与字符串比较（== vs equals）</li>
+          <li>逻辑运算符：&amp;&amp; || ! 与短路特性</li>
+          <li>位运算符：&amp; | ^ ~ &lt;&lt; &gt;&gt; &gt;&gt;&gt; 及应用（权限位、快速乘除）</li>
+          <li>三元运算符与嵌套可读性问题</li>
+          <li>运算符优先级与括号优先原则</li>
+        </ul>
+      </details>
+      <details open><summary>3.6 输入输出与格式化</summary>
+        <ul>
+          <li>Scanner 读取不同类型输入、next 与 nextLine 混用的坑</li>
+          <li>System.out.print / println / printf 格式化占位符</li>
+          <li>String.format 与 DecimalFormat 数字格式化</li>
+          <li>控制台字符编码与中文乱码排查</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 4 章 流程控制<span class="tag">建议 4 天</span></h3>
+      <details open><summary>4.1 分支结构</summary>
+        <ul>
+          <li>if / if-else / if-else if-else 与嵌套</li>
+          <li>卫语句（Guard Clause）与提前 return 降低嵌套</li>
+          <li>switch 语句：支持的类型、case 穿透（fall-through）</li>
+          <li>switch 表达式（Java 14+）：箭头语法、yield、返回值</li>
+          <li>if vs switch 的选型与性能直觉</li>
+        </ul>
+      </details>
+      <details open><summary>4.2 循环结构</summary>
+        <ul>
+          <li>for 循环三要素与执行顺序</li>
+          <li>while 与 do-while 的差别（至少执行一次）</li>
+          <li>增强 for（for-each）与迭代器语法糖</li>
+          <li>嵌套循环与循环变量命名、穷举思路</li>
+          <li>break / continue / label 跳转</li>
+          <li>return 在循环中的作用与提前结束</li>
+        </ul>
+      </details>
+      <details open><summary>4.3 控制流程经典练习</summary>
+        <ul>
+          <li>九九乘法表、三角形/菱形图案打印</li>
+          <li>判断素数、水仙花数、完数</li>
+          <li>斐波那契数列（递归与迭代两种写法）</li>
+          <li>最大公约数/最小公倍数（辗转相除法）</li>
+          <li>猜数字游戏（循环 + 分支 + 随机数综合）</li>
+          <li>打印日历 / 统计字符次数等综合题</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 5 章 数组<span class="tag">建议 3 天</span></h3>
+      <details open><summary>5.1 数组基础</summary>
+        <ul>
+          <li>数组的声明、静态初始化与动态初始化</li>
+          <li>数组的内存模型：引用在栈、元素在堆、length 不可变</li>
+          <li>索引访问、遍历、越界异常 ArrayIndexOutOfBoundsException</li>
+          <li>二维数组与不规则数组（锯齿数组）</li>
+          <li>数组的默认值规则</li>
+        </ul>
+      </details>
+      <details open><summary>5.2 Arrays 工具类</summary>
+        <ul>
+          <li>Arrays.toString / deepToString 打印</li>
+          <li>Arrays.sort 与自定义 Comparator</li>
+          <li>Arrays.binarySearch 前提条件（必须有序）</li>
+          <li>Arrays.copyOf / copyOfRange / arraycopy 的区别</li>
+          <li>Arrays.fill、Arrays.equals、Arrays.asList 的坑</li>
+          <li>可变参数（varargs）与数组的关系</li>
+        </ul>
+      </details>
+      <details open><summary>5.3 数组常见算法</summary>
+        <ul>
+          <li>求最值、求和、平均值、反转</li>
+          <li>冒泡排序、选择排序、插入排序</li>
+          <li>快速排序思想与实现、二分查找手写</li>
+          <li>数组去重（双重循环 / 排序 / 集合）</li>
+          <li>查找重复元素、统计频次</li>
+          <li>双指针技巧：两数之和、有序数组合并</li>
+          <li>算法复杂度初步（时间复杂度与空间复杂度认知）</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 6 章 字符串与正则表达式<span class="tag">建议 4 天</span></h3>
+      <details open><summary>6.1 String 的本质</summary>
+        <ul>
+          <li>String 的不可变性及源码实现（final char[] / byte[]）</li>
+          <li>字符串常量池与 <code>intern()</code> 机制</li>
+          <li>字面量赋值 vs new String 的内存差异</li>
+          <li>字符串拼接的编译期优化与运行期 StringBuilder 改写</li>
+          <li>String 作为方法参数与不可变的联系</li>
+        </ul>
+      </details>
+      <details open><summary>6.2 String 常用 API</summary>
+        <ul>
+          <li>查询：length、charAt、indexOf、lastIndexOf、contains</li>
+          <li>截取与替换：substring、replace、replaceAll、trim、strip</li>
+          <li>转换：toUpperCase、toCharArray、split、join、concat</li>
+          <li>比较：equals、equalsIgnoreCase、compareTo</li>
+          <li>判断：isEmpty、isBlank、startsWith、endsWith、matches</li>
+          <li>字符串池与性能：循环拼接必须用 StringBuilder</li>
+        </ul>
+      </details>
+      <details open><summary>6.3 StringBuilder / StringBuffer</summary>
+        <ul>
+          <li>可变字符序列的设计目的</li>
+          <li>append / insert / delete / reverse / toString</li>
+          <li>StringBuilder 与 StringBuffer 的线程安全差异</li>
+          <li>三者在不同场景下的性能对比实验</li>
+          <li>链式调用的返回值设计（fluent API）</li>
+        </ul>
+      </details>
+      <details open><summary>6.4 字符编码与乱码治理</summary>
+        <ul>
+          <li>ASCII / ISO-8859-1 / GBK / Unicode / UTF-8 的关系</li>
+          <li>编码与解码：getBytes 与 new String(charset)</li>
+          <li>IDE、控制台、文件三处编码不一致导致的乱码</li>
+          <li>BOM 头问题与处理</li>
+          <li>乱码问题的标准排查路径</li>
+        </ul>
+      </details>
+      <details open><summary>6.5 正则表达式</summary>
+        <ul>
+          <li>元字符、字符类、量词、分组、反向引用</li>
+          <li>贪婪 / 懒惰 / 独占匹配模式</li>
+          <li>Pattern 与 Matcher 的使用（预编译提升性能）</li>
+          <li>常用校验：手机号、邮箱、身份证、IP、URL</li>
+          <li>String 的 matches / replaceAll / split 与正则结合</li>
+          <li>正则性能陷阱与 ReDoS 风险</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 7 章 面向对象（上）：类与对象<span class="tag">建议 5 天</span></h3>
+      <details open><summary>7.1 类与对象基础</summary>
+        <ul>
+          <li>面向对象三大特征概览、类与对象的关系</li>
+          <li>类的成员：属性、方法、构造器、代码块、内部类</li>
+          <li>对象的创建过程与内存布局（栈、堆、方法区）</li>
+          <li>成员变量与局部变量的区别（位置、默认值、生命周期、作用域）</li>
+        </ul>
+      </details>
+      <details open><summary>7.2 方法与参数传递</summary>
+        <ul>
+          <li>方法定义：返回值、参数列表、方法体、方法签名</li>
+          <li>值传递机制（引用类型传的是引用的副本）</li>
+          <li>可变参数方法的设计与调用</li>
+          <li>方法重载（Overload）与重写（Override）的区别</li>
+          <li>递归方法设计与栈溢出风险</li>
+        </ul>
+      </details>
+      <details open><summary>7.3 构造器与初始化顺序</summary>
+        <ul>
+          <li>默认构造器与自定义构造器、构造器重载</li>
+          <li>this 关键字的三种用法（区分同名、调用本类方法、调用本类构造器）</li>
+          <li>静态代码块、实例代码块、构造器的执行顺序实验</li>
+          <li>父子类初始化顺序全流程验证</li>
+          <li>对象数组、对象作为属性（组合关系）</li>
+        </ul>
+      </details>
+      <details open><summary>7.4 封装</summary>
+        <ul>
+          <li>访问修饰符：private / default / protected / public 的作用范围</li>
+          <li>getter / setter 的作用与 JavaBean 规范</li>
+          <li>封装在参数校验中的应用（setter 中做校验）</li>
+          <li>不可变对象设计（final + 私有构造 + 无 setter）</li>
+          <li>Lombok 的 @Data / @Builder / @Getter 与使用注意点</li>
+        </ul>
+      </details>
+      <details open><summary>7.5 Object 类核心方法</summary>
+        <ul>
+          <li>toString 重写与调试友好输出</li>
+          <li>equals 重写规范与 == 的语义差异</li>
+          <li>hashCode 与 equals 的契约（必须同时重写）</li>
+          <li>getClass、clone（浅拷贝与深拷贝）</li>
+          <li>finalize 的废弃与资源释放正确姿势</li>
+        </ul>
+      </details>
+      <details open><summary>7.6 包与类组织</summary>
+        <ul>
+          <li>package 声明与目录结构的对应关系</li>
+          <li>import、静态导入、同名类冲突处理</li>
+          <li>全限定名与同名类场景</li>
+          <li>UML 类图基础读图能力</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 8 章 面向对象（下）：继承、多态与抽象体系<span class="tag">建议 6 天</span></h3>
+      <details open><summary>8.1 继承</summary>
+        <ul>
+          <li>extends 语法、单继承限制与 Object 根类</li>
+          <li>super 的两种用法、子类构造器对父类构造器的调用链</li>
+          <li>方法重写规则：访问权限不能收窄、返回类型协变、异常不能扩大</li>
+          <li>@Override 注解的必要性</li>
+          <li>继承的代价与「组合优于继承」原则</li>
+        </ul>
+      </details>
+      <details open><summary>8.2 多态</summary>
+        <ul>
+          <li>多态的三个必要条件（继承、重写、父类引用指向子类对象）</li>
+          <li>编译期类型与运行期类型、动态绑定机制</li>
+          <li>向上转型与向下转型、ClassCastException 风险</li>
+          <li>instanceof 与模式匹配（Java 16+）</li>
+          <li>多态在方法参数与集合中的实际价值</li>
+          <li>静态方法、私有方法、final 方法不参与多态</li>
+        </ul>
+      </details>
+      <details open><summary>8.3 抽象类与接口</summary>
+        <ul>
+          <li>abstract 类与抽象方法的规则</li>
+          <li>接口定义、实现类、多实现</li>
+          <li>接口中的默认方法与静态方法（Java 8+）、私有方法（Java 9+）</li>
+          <li>抽象类 vs 接口的选型对比（含实例）</li>
+          <li>函数式接口与 @FunctionalInterface</li>
+          <li>标记接口（Serializable、Cloneable）的作用</li>
+        </ul>
+      </details>
+      <details open><summary>8.4 final 与 static 深入</summary>
+        <ul>
+          <li>final 修饰变量、方法、类的不同语义</li>
+          <li>final 引用不可变 vs 对象内容可变</li>
+          <li>static 成员的本质（类级别、共享）与内存位置</li>
+          <li>静态导入、静态工厂方法、静态常量的规范写法</li>
+          <li>static 与多线程共享状态的隐患</li>
+        </ul>
+      </details>
+      <details open><summary>8.5 内部类与匿名类</summary>
+        <ul>
+          <li>成员内部类、静态内部类、局部内部类、匿名内部类</li>
+          <li>内部类访问外部类成员与 this 限定</li>
+          <li>匿名内部类与 Lambda 的替换关系</li>
+          <li>内部类编译后的 class 文件命名规则</li>
+          <li>静态内部类在构建器模式中的应用</li>
+        </ul>
+      </details>
+      <details open><summary>8.6 枚举</summary>
+        <ul>
+          <li>枚举定义、枚举常量与构造器</li>
+          <li>枚举实现接口、带抽象方法的枚举</li>
+          <li>values / valueOf / ordinal / name 方法</li>
+          <li>EnumMap 与 EnumSet 的高效使用</li>
+          <li>枚举代替常量、状态机建模的实战</li>
+          <li>switch 中配合枚举的写法</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 9 章 异常处理<span class="tag">建议 3 天</span></h3>
+      <details open><summary>9.1 异常体系</summary>
+        <ul>
+          <li>Throwable / Error / Exception 三层结构</li>
+          <li>受检异常（Checked）与非受检异常（Runtime）的区别与设计意图</li>
+          <li>常见异常清单：NPE、IOOBE、ClassCast、NumberFormat、Arithmetic</li>
+          <li>StackOverflowError 与 OutOfMemoryError 归 Error 的原因</li>
+        </ul>
+      </details>
+      <details open><summary>9.2 异常处理语法</summary>
+        <ul>
+          <li>try-catch-finally 执行顺序（含 return 时的顺序实验）</li>
+          <li>多重 catch 与 JDK 7+ 的多异常捕获</li>
+          <li>try-with-resources 与 AutoCloseable</li>
+          <li>throw 与 throws 的区别与用法</li>
+          <li>finally 中不要写 return、不要抛异常</li>
+        </ul>
+      </details>
+      <details open><summary>9.3 自定义异常与工程规范</summary>
+        <ul>
+          <li>自定义业务异常的设计（继承 RuntimeException + 错误码）</li>
+          <li>异常链与 cause 传递</li>
+          <li>异常信息设计：为什么不能只打印「系统错误」</li>
+          <li>吞异常、打印后继续抛、日志重复打印等反模式</li>
+          <li>异常与日志的配合原则</li>
+          <li>assert 断言的使用与适用场景</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 10 章 常用核心 API 与工具类<span class="tag">建议 4 天</span></h3>
+      <details open><summary>10.1 数学与随机</summary>
+        <ul>
+          <li>Math 常用方法与精度问题</li>
+          <li>Random / ThreadLocalRandom 的区别与选型</li>
+          <li>UUID 生成与业务唯一标识设计</li>
+          <li>随机数种子与可复现实验</li>
+        </ul>
+      </details>
+      <details open><summary>10.2 日期时间 API</summary>
+        <ul>
+          <li>遗留 API：Date、Calendar、SimpleDateFormat 的问题</li>
+          <li>java.time 体系：LocalDate / LocalTime / LocalDateTime / Instant</li>
+          <li>Duration 与 Period 的区别</li>
+          <li>DateTimeFormatter 格式化与解析</li>
+          <li>时区：ZoneId / ZonedDateTime / 时间戳互转</li>
+          <li>日期加减、比较、区间计算实用案例</li>
+        </ul>
+      </details>
+      <details open><summary>10.3 系统与工具类</summary>
+        <ul>
+          <li>System 类：currentTimeMillis、arraycopy、getenv、exit</li>
+          <li>Runtime 与 ProcessBuilder（调用外部进程）</li>
+          <li>Objects.requireNonNull 与空值防御</li>
+          <li>Collections 与 Arrays 工具方法速查</li>
+          <li>Base64、URL 编码解码</li>
+          <li>MD5 / SHA / AES 的用途与调用（含安全提醒）</li>
+        </ul>
+      </details>
+      <details open><summary>10.4 常用第三方基础库</summary>
+        <ul>
+          <li>Apache Commons Lang / IO / Collections</li>
+          <li>Hutool 常用工具（字符串、日期、文件、加密）</li>
+          <li>Guava 集合工具与不可变集合</li>
+          <li>引入第三方库的取舍：能自己写就少引依赖</li>
+        </ul>
+      </details>
+    </article>
+
+    <div class="tipbox">
+      <b>工具实践：</b>每写完一段示例，用 <code>Qoder CN</code> 的「解释代码」反过来检验自己是否真的理解；把踩到的每个异常存成一份个人「异常笔记本」，再用 <code>DeepSeek</code> 让它补充「同类异常的变体场景」。
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= 第三部分 ================= -->
+<section class="part p3" id="p3">
+  <div class="part-head">
+    <h2>第三部分 · 进阶与底层原理</h2>
+    <p>从「会写」到「写得好」的分水岭：集合源码、并发、JVM。这部分决定你是初级还是中高级。</p>
+  </div>
+  <div class="part-body">
+
+    <article class="chapter">
+      <h3>第 11 章 集合框架<span class="tag">建议 7 天</span></h3>
+      <details open><summary>11.1 集合体系总览</summary>
+        <ul>
+          <li>Collection 与 Map 两大分支、接口继承体系图</li>
+          <li>Iterable → Collection → List / Set / Queue</li>
+          <li>数组与集合的差异与互转</li>
+          <li>集合选型速查表（按有序性、重复性、线程安全、性能）</li>
+        </ul>
+      </details>
+      <details open><summary>11.2 List 家族</summary>
+        <ul>
+          <li>ArrayList 底层数组、扩容机制（1.5 倍）、随机访问 O(1)</li>
+          <li>LinkedList 双向链表、增删效率与随机访问代价</li>
+          <li>Vector 与 synchronized 的历史包袱</li>
+          <li>ArrayList vs LinkedList 的真实性能对比与选型结论</li>
+          <li>List 去重、排序、反转、分组等常用操作</li>
+        </ul>
+      </details>
+      <details open><summary>11.3 Set 家族</summary>
+        <ul>
+          <li>HashSet 去重原理（依赖 hashCode + equals）</li>
+          <li>LinkedHashSet 的插入顺序保证</li>
+          <li>TreeSet 与自然排序 / 自定义 Comparator</li>
+          <li>对象去重必须重写 hashCode 与 equals 的实验</li>
+        </ul>
+      </details>
+      <details open><summary>11.4 Map 家族与 HashMap 源码</summary>
+        <ul>
+          <li>Map 接口常用方法与遍历方式（四种）</li>
+          <li>HashMap 底层结构：数组 + 链表 + 红黑树</li>
+          <li>hash 扰动函数、索引计算、哈希冲突处理</li>
+          <li>put 完整流程、树化阈值（8/64）、负载因子 0.75</li>
+          <li>扩容机制（resize）与 1.8 头插改尾插的原因</li>
+          <li>LinkedHashMap 与 LRU 缓存实现</li>
+          <li>TreeMap 与红黑树有序性、范围查询</li>
+          <li>Hashtable、Properties 与 ConcurrentHashMap 初步对比</li>
+          <li>HashMap 线程不安全的典型表现</li>
+        </ul>
+      </details>
+      <details open><summary>11.5 迭代器与集合遍历</summary>
+        <ul>
+          <li>Iterator 与 ListIterator 的差异</li>
+          <li>fail-fast 机制与 ConcurrentModificationException</li>
+          <li>fail-safe 与 CopyOnWriteArrayList</li>
+          <li>遍历中安全删除元素的正确写法（Iterator.remove / removeIf）</li>
+        </ul>
+      </details>
+      <details open><summary>11.6 排序与比较器</summary>
+        <ul>
+          <li>Comparable 自然排序与 compareTo 实现</li>
+          <li>Comparator 定制排序、多级排序、reversed、thenComparing</li>
+          <li>Collections.sort / List.sort 的差异</li>
+          <li>中文排序与 Collator</li>
+        </ul>
+      </details>
+      <details open><summary>11.7 集合典型避坑</summary>
+        <ul>
+          <li>Arrays.asList 返回定长列表的坑</li>
+          <li>subList 视图与原列表的联动问题</li>
+          <li>List.of / Map.of 不可变集合的修改异常</li>
+          <li>集合初始容量设置对性能的影响</li>
+          <li>集合中存放可变对象作为 key 的风险</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 12 章 泛型<span class="tag">建议 3 天</span></h3>
+      <details open><summary>12.1 泛型基础</summary>
+        <ul>
+          <li>泛型的动机：类型安全与消除强制转换</li>
+          <li>泛型类、泛型接口、泛型方法定义</li>
+          <li>类型参数命名约定 T / E / K / V / R</li>
+          <li>钻石运算符 <code>&lt;&gt;</code> 与类型推断</li>
+        </ul>
+      </details>
+      <details open><summary>12.2 通配符与边界</summary>
+        <ul>
+          <li>上界 <code>? extends T</code> 与下界 <code>? super T</code></li>
+          <li>PECS 原则（Producer Extends, Consumer Super）</li>
+          <li>泛型方法与通配符的选型</li>
+          <li>无限定通配符 <code>?</code> 的使用场景</li>
+        </ul>
+      </details>
+      <details open><summary>12.3 类型擦除与限制</summary>
+        <ul>
+          <li>类型擦除的原理与编译后形态</li>
+          <li>桥接方法（bridge method）与多态兼容</li>
+          <li>不能 new T()、不能 instanceof T、不能创建泛型数组的原因</li>
+          <li>泛型与重载冲突、静态成员不能使用类类型参数</li>
+          <li>@SafeVarargs 与泛型可变参数</li>
+          <li>泛型在集合、工具类、返回值封装中的实战应用</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 13 章 IO 与 NIO<span class="tag">建议 6 天</span></h3>
+      <details open><summary>13.1 File 与路径操作</summary>
+        <ul>
+          <li>File 对象的创建、存在性判断、属性读取</li>
+          <li>目录创建、遍历（list / listFiles / 递归）</li>
+          <li>相对路径与绝对路径、工作目录的影响</li>
+          <li>文件过滤 FileFilter 与 FilenameFilter</li>
+          <li>Files / Path 新 API 的替代写法</li>
+        </ul>
+      </details>
+      <details open><summary>13.2 字节流</summary>
+        <ul>
+          <li>InputStream / OutputStream 体系与核心方法</li>
+          <li>FileInputStream / FileOutputStream 读写文件</li>
+          <li>缓冲流 BufferedInputStream / BufferedOutputStream 与性能提升</li>
+          <li>文件复制三种写法对比（逐字节、数组、缓冲流）</li>
+          <li>资源关闭与 try-with-resources 实战</li>
+        </ul>
+      </details>
+      <details open><summary>13.3 字符流与转换</summary>
+        <ul>
+          <li>Reader / Writer 体系与字符编码指定</li>
+          <li>FileReader / FileWriter 的默认编码陷阱</li>
+          <li>InputStreamReader / OutputStreamWriter 桥接转换</li>
+          <li>BufferedReader readLine 与按行处理</li>
+          <li>PrintWriter / PrintStream 输出重定向</li>
+        </ul>
+      </details>
+      <details open><summary>13.4 对象序列化</summary>
+        <ul>
+          <li>Serializable 接口与 ObjectOutputStream/ObjectInputStream</li>
+          <li>serialVersionUID 的作用与不写会怎样</li>
+          <li>transient 关键字与敏感字段排除</li>
+          <li>版本兼容与序列化失败的排查</li>
+          <li>序列化安全风险与 JSON 替代方案</li>
+        </ul>
+      </details>
+      <details open><summary>13.5 其他流</summary>
+        <ul>
+          <li>DataInputStream / DataOutputStream 基本类型读写</li>
+          <li>ByteArrayInputStream/OutputStream 内存流</li>
+          <li>RandomAccessFile 随机读写与断点续传</li>
+          <li>管道流 PipedInputStream/PipedOutputStream</li>
+          <li>SequenceInputStream 合并多个输入流</li>
+        </ul>
+      </details>
+      <details open><summary>13.6 NIO 基础</summary>
+        <ul>
+          <li>NIO 三大组件：Channel、Buffer、Selector</li>
+          <li>Buffer 的 position / limit / capacity / flip / clear</li>
+          <li>FileChannel 与内存映射 MappedByteBuffer</li>
+          <li>Selector 多路复用与单线程处理多连接的思想</li>
+          <li>Path / Files 常用方法（copy、move、delete、walk、readAllLines）</li>
+          <li>WatchService 文件目录变更监听</li>
+        </ul>
+      </details>
+      <details open><summary>13.7 IO 综合应用</summary>
+        <ul>
+          <li>大文件按行处理与内存控制</li>
+          <li>日志文件切分、合并与统计</li>
+          <li>Properties 配置文件的读写</li>
+          <li>简易文件批量重命名/统计工具</li>
+          <li>目录递归复制与删除工具类实现</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 14 章 多线程与并发编程<span class="tag">建议 10 天</span></h3>
+      <details open><summary>14.1 并发基础概念</summary>
+        <ul>
+          <li>进程与线程、并发与并行的区别</li>
+          <li>线程的调度、时间片、上下文切换成本</li>
+          <li>线程安全问题三要素：原子性、可见性、有序性</li>
+          <li>Java 内存模型（JMM）与主内存/工作内存</li>
+        </ul>
+      </details>
+      <details open><summary>14.2 线程创建与生命周期</summary>
+        <ul>
+          <li>继承 Thread 与实现 Runnable 的差异</li>
+          <li>Callable + FutureTask 带返回值任务</li>
+          <li>线程生命周期六状态：NEW、RUNNABLE、BLOCKED、WAITING、TIMED_WAITING、TERMINATED</li>
+          <li>线程命名、优先级、守护线程（Daemon）</li>
+          <li>start 与 run 的区别、重复 start 异常</li>
+        </ul>
+      </details>
+      <details open><summary>14.3 线程通信与协作</summary>
+        <ul>
+          <li>sleep / yield / join 的行为差异</li>
+          <li>wait / notify / notifyAll 与锁的配合（生产者消费者模型）</li>
+          <li>interrupt 中断机制与响应中断的正确写法</li>
+          <li>为什么不要使用 stop、suspend、resume</li>
+          <li>ThreadLocal 原理、内存泄漏与 remove 时机</li>
+        </ul>
+      </details>
+      <details open><summary>14.4 synchronized 与锁</summary>
+        <ul>
+          <li>synchronized 的三种用法与锁对象的选择</li>
+          <li>对象头 Mark Word、偏向锁/轻量级锁/重量级锁升级过程</li>
+          <li>锁消除、锁粗化、逃逸分析带来的优化</li>
+          <li>Lock / ReentrantLock 与 synchronized 的对比</li>
+          <li>公平锁与非公平锁、可中断锁、超时获取锁</li>
+          <li>ReadWriteLock 与 StampedLock 适用场景</li>
+          <li>死锁的四个必要条件与 jstack 排查实战</li>
+        </ul>
+      </details>
+      <details open><summary>14.5 volatile 与 CAS</summary>
+        <ul>
+          <li>volatile 的可见性与禁止指令重排（内存屏障）</li>
+          <li>volatile 不能保证原子性的经典反例（i++）</li>
+          <li>双重检查锁单例的正确写法</li>
+          <li>CAS 原理、ABA 问题与 AtomicStampedReference</li>
+          <li>AtomicInteger / AtomicReference / LongAdder 的使用与选择</li>
+        </ul>
+      </details>
+      <details open><summary>14.6 AQS 与并发工具类</summary>
+        <ul>
+          <li>AQS（AbstractQueuedSynchronizer）核心思想与 state</li>
+          <li>ReentrantLock 基于 AQS 的实现要点</li>
+          <li>Condition 精准唤醒与队列模型</li>
+          <li>CountDownLatch 与 CyclicBarrier 的区别与用法</li>
+          <li>Semaphore 限流、Exchanger 数据交换</li>
+          <li>并发工具类的实战组合（批量任务等待汇总）</li>
+        </ul>
+      </details>
+      <details open><summary>14.7 线程池</summary>
+        <ul>
+          <li>ThreadPoolExecutor 七大参数逐一拆解</li>
+          <li>任务提交到执行的全流程（核心线程 → 队列 → 最大线程 → 拒绝策略）</li>
+          <li>四种拒绝策略与自定义拒绝策略</li>
+          <li>Executors 工厂方法的隐患（OOM 风险）</li>
+          <li>线程池参数估算：CPU 密集型 vs IO 密集型</li>
+          <li>线程池监控、优雅关闭与名称规范</li>
+          <li>ScheduledThreadPoolExecutor 定时任务</li>
+          <li>ForkJoinPool 分治思想与工作窃取</li>
+        </ul>
+      </details>
+      <details open><summary>14.8 CompletableFuture 异步编排</summary>
+        <ul>
+          <li>创建异步任务：supplyAsync / runAsync</li>
+          <li>串行编排：thenApply / thenCompose / thenAccept</li>
+          <li>并行组合：thenCombine / allOf / anyOf</li>
+          <li>异常处理：exceptionally / handle / whenComplete</li>
+          <li>自定义线程池避免公用 ForkJoinPool 的问题</li>
+          <li>多接口聚合查询实战（并行调用 + 超时控制）</li>
+        </ul>
+      </details>
+      <details open><summary>14.9 并发容器</summary>
+        <ul>
+          <li>ConcurrentHashMap 的 1.8 实现要点（CAS + synchronized）</li>
+          <li>CopyOnWriteArrayList 的适用场景与代价</li>
+          <li>BlockingQueue 家族：ArrayBlockingQueue / LinkedBlockingQueue / SynchronousQueue</li>
+          <li>DelayQueue、PriorityBlockingQueue 的应用</li>
+          <li>用阻塞队列实现生产者消费者</li>
+        </ul>
+      </details>
+      <details open><summary>14.10 虚拟线程（Java 21+）</summary>
+        <ul>
+          <li>平台线程的瓶颈与虚拟线程的设计目标</li>
+          <li>创建虚拟线程与 Executors.newVirtualThreadPerTaskExecutor</li>
+          <li>虚拟线程的适用与不适应场景（CPU 密集不适用）</li>
+          <li>与 ThreadLocal、synchronized 的配合注意事项</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 15 章 反射、注解与动态代理<span class="tag">建议 5 天</span></h3>
+      <details open><summary>15.1 类加载与 Class 对象</summary>
+        <ul>
+          <li>类加载生命周期：加载、验证、准备、解析、初始化</li>
+          <li>获取 Class 对象的三种方式</li>
+          <li>类加载器层次：Bootstrap / Extension / Application / 自定义</li>
+          <li>双亲委派模型与打破双亲委派的场景（SPI、Tomcat）</li>
+          <li>Class.forName 与 ClassLoader.loadClass 的区别</li>
+        </ul>
+      </details>
+      <details open><summary>15.2 反射 API</summary>
+        <ul>
+          <li>Class 常用 API：getName、getDeclaredFields、getMethods 等</li>
+          <li>Field 读写与 setAccessible 绕过私有访问</li>
+          <li>Method invoke 调用方法与参数传递</li>
+          <li>Constructor 创建对象的两种方式</li>
+          <li>反射的性能开销、缓存 Method 的优化</li>
+          <li>反射与泛型、数组、注解的结合</li>
+        </ul>
+      </details>
+      <details open><summary>15.3 注解</summary>
+        <ul>
+          <li>内置注解：@Override、@Deprecated、@SuppressWarnings、@FunctionalInterface</li>
+          <li>元注解：@Retention、@Target、@Documented、@Inherited、@Repeatable</li>
+          <li>自定义注解定义与属性（含默认值）</li>
+          <li>通过反射读取注解并做处理（运行时注解）</li>
+          <li>注解处理器与编译期注解（APT）初步</li>
+        </ul>
+      </details>
+      <details open><summary>15.4 代理模式与 AOP 原理</summary>
+        <ul>
+          <li>静态代理的实现与缺陷</li>
+          <li>JDK 动态代理：InvocationHandler + Proxy</li>
+          <li>CGLIB 动态代理与子类生成机制</li>
+          <li>JDK 代理与 CGLIB 的选型对比</li>
+          <li>AOP 术语：切面、织入、前置/后置/环绕通知</li>
+          <li>手写一个基于动态代理的简易日志/耗时统计切面</li>
+        </ul>
+      </details>
+      <details open><summary>15.5 反射实战小框架</summary>
+        <ul>
+          <li>基于注解 + 反射的参数校验器</li>
+          <li>基于反射的简易 ORM 映射（对象 ↔ 表字段）</li>
+          <li>基于注解 + 反射的简易测试框架</li>
+          <li>对象拷贝工具的原理与 BeanUtils 对比</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 16 章 JVM 原理与性能调优<span class="tag">建议 8 天</span></h3>
+      <details open><summary>16.1 运行时数据区</summary>
+        <ul>
+          <li>程序计数器、虚拟机栈、本地方法栈、堆、方法区/元空间</li>
+          <li>栈帧结构：局部变量表、操作数栈、动态链接、返回地址</li>
+          <li>堆的分代结构：Eden、Survivor、Old</li>
+          <li>直接内存与堆外内存</li>
+          <li>哪些区域会 OOM、哪些不会</li>
+        </ul>
+      </details>
+      <details open><summary>16.2 对象的内存与创建</summary>
+        <ul>
+          <li>对象创建流程：类加载检查 → 分配内存 → 初始化零值 → 设置对象头 → 执行构造</li>
+          <li>对象内存布局：对象头、实例数据、对齐填充</li>
+          <li>指针碰撞与空闲列表两种分配方式</li>
+          <li>TLAB 线程本地分配缓冲</li>
+          <li>对象访问定位：句柄 vs 直接指针</li>
+          <li>对象大小估算与内存占用分析</li>
+        </ul>
+      </details>
+      <details open><summary>16.3 垃圾回收机制</summary>
+        <ul>
+          <li>如何判断对象已死：引用计数 vs 可达性分析</li>
+          <li>GC Roots 有哪些、四种引用（强软弱虚）</li>
+          <li>垃圾回收算法：标记-清除、标记-复制、标记-整理</li>
+          <li>分代收集理论与跨代引用（卡表）</li>
+          <li>Minor GC / Major GC / Full GC 触发条件</li>
+          <li>Stop-The-World 与安全点</li>
+        </ul>
+      </details>
+      <details open><summary>16.4 垃圾收集器</summary>
+        <ul>
+          <li>Serial / ParNew / Parallel Scavenge（吞吐优先）</li>
+          <li>CMS 的并发标记流程与三色标记、浮动垃圾</li>
+          <li>G1 的区域化设计、Remembered Set、可预测停顿</li>
+          <li>ZGC 与 Shenandoah 的低延迟特性</li>
+          <li>各收集器对比表与 JDK 版本默认值</li>
+          <li>收集器选型建议（中小应用 / 大堆 / 低延迟）</li>
+        </ul>
+      </details>
+      <details open><summary>16.5 JVM 参数与调优</summary>
+        <ul>
+          <li>常用参数：-Xms/-Xmx/-Xss/-XX:MetaspaceSize/-XX:+UseG1GC</li>
+          <li>GC 日志参数与日志解读（含 JDK 9+ 统一日志）</li>
+          <li>OOM 时自动 dump 堆（HeapDumpOnOutOfMemoryError）</li>
+          <li>堆内存配置与容器环境的适配问题</li>
+          <li>调优目标：吞吐量 vs 停顿时间 vs 内存占用的权衡</li>
+          <li>调优流程：观测 → 定位 → 假设 → 验证，禁止盲调</li>
+        </ul>
+      </details>
+      <details open><summary>16.6 故障排查工具链</summary>
+        <ul>
+          <li>命令行工具：jps、jstat、jmap、jstack、jinfo、jcmd</li>
+          <li>可视化工具：JConsole、VisualVM、MAT、JProfiler</li>
+          <li>Arthas 常用命令：dashboard、thread、trace、watch、jad、heapdump</li>
+          <li>CPU 飙高排查路径（top → jstack → 定位代码行）</li>
+          <li>内存泄漏排查路径（jmap dump → MAT 支配树分析）</li>
+          <li>线程死锁、线程池打满的现场取证</li>
+        </ul>
+      </details>
+      <details open><summary>16.7 字节码与执行引擎</summary>
+        <ul>
+          <li>javap 反编译查看字节码指令</li>
+          <li>JIT 编译、C1/C2 编译器、热点探测</li>
+          <li>方法内联、逃逸分析、标量替换</li>
+          <li>编译期优化：常量折叠、语法糖（foreach、自动装箱、变长参数）</li>
+          <li>字节码增强技术概览（ASM、Javassist、ByteBuddy）</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 17 章 函数式编程与现代 Java 特性<span class="tag">建议 5 天</span></h3>
+      <details open><summary>17.1 Lambda 与函数式接口</summary>
+        <ul>
+          <li>Lambda 语法、类型推断、变量捕获（effectively final）</li>
+          <li>四大内置函数式接口：Function、Consumer、Supplier、Predicate</li>
+          <li>BiFunction、UnaryOperator、BinaryOperator 等扩展</li>
+          <li>方法引用四种形式：静态、实例、对象方法、构造器引用</li>
+          <li>Lambda 与匿名内部类的差异（this 指向、编译产物）</li>
+        </ul>
+      </details>
+      <details open><summary>17.2 Stream API</summary>
+        <ul>
+          <li>Stream 与集合的区别、流的三段式结构</li>
+          <li>创建流：集合、数组、Stream.of、无限流</li>
+          <li>中间操作：filter、map、flatMap、distinct、sorted、peek、limit、skip</li>
+          <li>终端操作：forEach、collect、reduce、count、anyMatch、findFirst</li>
+          <li>Collectors：toList、toMap、groupingBy、joining、partitioningBy、summarizing</li>
+          <li>流的惰性求值与一次性消费特性</li>
+          <li>并行流 parallelStream 的原理、风险与适用场景</li>
+          <li>Stream 重构传统 for 循环的实战对比</li>
+        </ul>
+      </details>
+      <details open><summary>17.3 Optional</summary>
+        <ul>
+          <li>Optional 的设计意图与常见误用（作为字段/参数）</li>
+          <li>of / ofNullable / empty 的差异</li>
+          <li>map / flatMap / filter / orElse / orElseGet / orElseThrow</li>
+          <li>ifPresent / ifPresentOrElse 的正确用法</li>
+          <li>用 Optional 重构多层嵌套 null 判断</li>
+        </ul>
+      </details>
+      <details open><summary>17.4 现代 Java 语法特性</summary>
+        <ul>
+          <li>局部变量类型推断 var 的使用边界</li>
+          <li>文本块 """ 多行字符串</li>
+          <li>记录类 record 与不可变数据载体</li>
+          <li>密封类 sealed / permits（Java 17）</li>
+          <li>instanceof 模式匹配、switch 模式匹配（Java 21）</li>
+          <li>接口私有方法、Optional 增强、Stream 增强（toList）</li>
+          <li>模块化系统 JPMS 初步（module-info.java）</li>
+        </ul>
+      </details>
+      <details open><summary>17.5 版本演进对照</summary>
+        <ul>
+          <li>Java 8 → 11 → 17 → 21 的重要特性对照表</li>
+          <li>被废弃/移除的 API 清单（如 SecurityManager、finalize）</li>
+          <li>新项目版本选择决策树</li>
+          <li>旧项目升级的兼容性检查清单</li>
+        </ul>
+      </details>
+    </article>
+
+    <div class="tipbox">
+      <b>工具实践：</b>集合、锁、JVM 这部分最适合「AI 陪练」——先自己复述原理，再让 <code>DeepSeek</code> 挑错；用 <code>Qoder CN</code> 对线程池代码做一轮并发安全评审，看它能否指出你故意留下的资源未关闭问题。
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= 第四部分 ================= -->
+<section class="part p4" id="p4">
+  <div class="part-head">
+    <h2>第四部分 · 核心应用</h2>
+    <p>把语法变成生产力：数据处理、网络通信、数据库、测试、日志、打包部署。全部为非 Web 场景。</p>
+  </div>
+  <div class="part-body">
+
+    <article class="chapter">
+      <h3>第 18 章 文件与结构化数据处理<span class="tag">建议 5 天</span></h3>
+      <details open><summary>18.1 JSON 处理</summary>
+        <ul>
+          <li>JSON 语法与数据模型（对象、数组、值）</li>
+          <li>Jackson：ObjectMapper、序列化/反序列化、注解</li>
+          <li>Gson 与 Fastjson2 的对比与选型</li>
+          <li>复杂嵌套结构、泛型集合的反序列化（TypeReference）</li>
+          <li>日期格式、null 字段、循环引用处理</li>
+          <li>大 JSON 流式解析（JsonParser）</li>
+        </ul>
+      </details>
+      <details open><summary>18.2 XML 与配置读取</summary>
+        <ul>
+          <li>XML 结构、DTD/Schema 概念</li>
+          <li>DOM / SAX / StAX 三种解析方式对比</li>
+          <li>JAXB 对象绑定与注解映射</li>
+          <li>Dom4j 常用操作</li>
+          <li>Properties / YAML 配置文件读取</li>
+        </ul>
+      </details>
+      <details open><summary>18.3 CSV 与 Excel</summary>
+        <ul>
+          <li>CSV 的分隔符、引号、换行转义问题</li>
+          <li>手写 CSV 解析与 OpenCSV 使用</li>
+          <li>EasyExcel 读写 Excel（大数据量流式处理）</li>
+          <li>POI 基础操作与内存风险</li>
+          <li>数据导入导出的字段校验与异常行处理</li>
+        </ul>
+      </details>
+      <details open><summary>18.4 压缩与归档</summary>
+        <ul>
+          <li>ZipOutputStream / ZipInputStream 压缩解压</li>
+          <li>GZIP 与常见压缩格式对比</li>
+          <li>Zip Slip 目录穿越安全漏洞防范</li>
+          <li>大数据文件分包归档实践</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 19 章 网络编程与 HTTP 客户端<span class="tag">建议 5 天</span></h3>
+      <details open><summary>19.1 网络基础</summary>
+        <ul>
+          <li>OSI 七层与 TCP/IP 四层模型</li>
+          <li>IP、端口、子网与常见端口号</li>
+          <li>TCP 三次握手四次挥手、UDP 差异</li>
+          <li>HTTP 协议基础：方法、状态码、Header、Body</li>
+          <li>HTTPS 与 TLS 握手概览</li>
+        </ul>
+      </details>
+      <details open><summary>19.2 Socket 编程</summary>
+        <ul>
+          <li>TCP Socket：ServerSocket / Socket 服务端与客户端</li>
+          <li>多线程服务端与线程池改造</li>
+          <li>UDP 编程：DatagramSocket / DatagramPacket</li>
+          <li>NIO 非阻塞服务端（Selector 版简易聊天室）</li>
+          <li>粘包拆包问题与解决方案</li>
+          <li>协议设计基础：定长 / 分隔符 / 长度字段</li>
+        </ul>
+      </details>
+      <details open><summary>19.3 HTTP 客户端</summary>
+        <ul>
+          <li>HttpURLConnection 基础用法与局限</li>
+          <li>Java 11 HttpClient：同步/异步、超时、连接池</li>
+          <li>OkHttp / Apache HttpClient 常用配置</li>
+          <li>GET/POST/JSON 提交、文件上传下载</li>
+          <li>超时、重试、幂等性与熔断降级思想</li>
+          <li>调用第三方 API 的完整案例与异常处理</li>
+        </ul>
+      </details>
+      <details open><summary>19.4 Netty 入门（选学）</summary>
+        <ul>
+          <li>Netty 的 Reactor 模型与线程模型</li>
+          <li>Bootstrap、Channel、ChannelHandler、Pipeline</li>
+          <li>编解码器与自定义协议</li>
+          <li>基于 Netty 的简易通信 demo</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 20 章 JDBC 数据库编程<span class="tag">建议 6 天</span></h3>
+      <details open><summary>20.1 JDBC 基础</summary>
+        <ul>
+          <li>JDBC 架构与驱动类型、SPI 加载机制</li>
+          <li>DriverManager 与 DataSource 的区别</li>
+          <li>连接 MySQL / PostgreSQL / SQLite 的完整步骤</li>
+          <li>URL 参数详解（时区、编码、SSL、批处理）</li>
+        </ul>
+      </details>
+      <details open><summary>20.2 核心 API</summary>
+        <ul>
+          <li>Statement 与 PreparedStatement 的区别与 SQL 注入防范</li>
+          <li>executeQuery / executeUpdate / execute 的适用场景</li>
+          <li>ResultSet 遍历、类型映射与元数据 MetaData</li>
+          <li>批处理 addBatch / executeBatch 与性能提升</li>
+          <li>获取自增主键、可滚动/可更新结果集</li>
+        </ul>
+      </details>
+      <details open><summary>20.3 事务与连接池</summary>
+        <ul>
+          <li>JDBC 事务控制：setAutoCommit、commit、rollback</li>
+          <li>事务隔离级别与脏读/不可重复读/幻读</li>
+          <li>保存点 Savepoint 与部分回滚</li>
+          <li>连接池原理与 HikariCP 配置（最大连接、超时、心跳）</li>
+          <li>Druid 连接池与监控面板</li>
+          <li>连接泄漏排查与 SQL 日志观测</li>
+        </ul>
+      </details>
+      <details open><summary>20.4 JDBC 封装实践</summary>
+        <ul>
+          <li>手写简易 JdbcTemplate（通用查询封装）</li>
+          <li>DAO 层设计规范与接口分层</li>
+          <li>通用分页查询实现</li>
+          <li>批量导入性能优化（rewriteBatchedStatements）</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 21 章 ORM 框架 MyBatis 与 MyBatis-Plus<span class="tag">建议 7 天</span></h3>
+      <details open><summary>21.1 MyBatis 基础</summary>
+        <ul>
+          <li>ORM 思想与 MyBatis 的定位（半自动）</li>
+          <li>SqlSessionFactory、SqlSession 生命周期</li>
+          <li>Mapper 接口与 XML 映射文件（或注解方式）</li>
+          <li>核心配置：数据源、类型别名、驼峰映射、日志</li>
+          <li>参数传递：#{} 与 ${} 的区别与注入风险</li>
+          <li>结果映射 resultType / resultMap、一对多 association/collection</li>
+        </ul>
+      </details>
+      <details open><summary>21.2 MyBatis 进阶</summary>
+        <ul>
+          <li>动态 SQL：if、choose、where、set、foreach、trim</li>
+          <li>SQL 片段复用 sql/include</li>
+          <li>一级缓存与二级缓存、缓存失效条件</li>
+          <li>分页插件 PageHelper 原理</li>
+          <li>拦截器（Interceptor）与插件开发</li>
+          <li>MyBatis 与 Spring 整合要点（SqlSessionTemplate）</li>
+        </ul>
+      </details>
+      <details open><summary>21.3 MyBatis-Plus 提效</summary>
+        <ul>
+          <li>BaseMapper 通用 CRUD、条件构造器 QueryWrapper/LambdaQueryWrapper</li>
+          <li>主键策略与雪花算法 ID</li>
+          <li>自动填充（create_time / update_time）、逻辑删除</li>
+          <li>分页插件、乐观锁 @Version</li>
+          <li>代码生成器使用与实体规范</li>
+        </ul>
+      </details>
+      <details open><summary>21.4 数据库设计基础</summary>
+        <ul>
+          <li>三范式与反范式权衡</li>
+          <li>索引原理（B+Tree）、联合索引最左匹配</li>
+          <li>Explain 执行计划初步解读</li>
+          <li>慢 SQL 定位与常见优化手段</li>
+          <li>表结构设计规范与字段类型选择</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 22 章 单元测试与代码质量<span class="tag">建议 4 天</span></h3>
+      <details open><summary>22.1 JUnit 5</summary>
+        <ul>
+          <li>JUnit 5 三大模块与 Maven 依赖配置</li>
+          <li>@Test、@BeforeEach、@AfterEach、@BeforeAll、@AfterAll</li>
+          <li>常用断言：assertEquals、assertThrows、assertAll</li>
+          <li>@DisplayName、@Disabled、@Tag 与用例组织</li>
+          <li>参数化测试 @ParameterizedTest 与数据源</li>
+          <li>超时测试、条件执行、嵌套测试</li>
+        </ul>
+      </details>
+      <details open><summary>22.2 Mockito 与打桩</summary>
+        <ul>
+          <li>Mock、Spy、Stub 的概念差异</li>
+          <li>when/thenReturn、thenThrow、doAnswer 用法</li>
+          <li>verify 行为验证与参数匹配器</li>
+          <li>@Mock、@InjectMocks、MockitoExtension</li>
+          <li>静态方法与构造器 mock（mockito-inline）</li>
+        </ul>
+      </details>
+      <details open><summary>22.3 测试实践与覆盖率</summary>
+        <ul>
+          <li>Given-When-Then 结构与测试命名规范</li>
+          <li>FIRST 原则（快速、独立、可重复、自验证、及时）</li>
+          <li>边界值、等价类、异常分支的用例设计</li>
+          <li>JaCoCo 覆盖率报告与覆盖盲区分析</li>
+          <li>TDD 红-绿-重构循环实战</li>
+          <li>用 Qoder CN / DeepSeek 生成与补全单测的正确姿势</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 23 章 日志体系与工程化异常设计<span class="tag">建议 3 天</span></h3>
+      <details open><summary>23.1 日志框架</summary>
+        <ul>
+          <li>日志门面 SLF4J 与实现 Logback / Log4j2 的关系</li>
+          <li>日志级别选择规范（ERROR/WARN/INFO/DEBUG）</li>
+          <li>Logback 配置：控制台、文件、滚动策略、异步 Appender</li>
+          <li>占位符写法与字符串拼接的性能差异</li>
+          <li>日志脱敏、MDC 链路追踪、traceId 贯穿</li>
+          <li>日志文件治理：大小、保留天数、磁盘保护</li>
+        </ul>
+      </details>
+      <details open><summary>23.2 异常与错误码体系</summary>
+        <ul>
+          <li>统一错误码设计规范（业务域 + 类型 + 序号）</li>
+          <li>业务异常 vs 系统异常的分层处理</li>
+          <li>异常信息国际化与用户友好提示</li>
+          <li>异常堆栈打印规范与日志冗余治理</li>
+          <li>全局异常处理器的实现（非 Web 场景也可用于任务调度/CLI）</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 24 章 构建、打包与部署运行<span class="tag">建议 4 天</span></h3>
+      <details open><summary>24.1 Maven 深入</summary>
+        <ul>
+          <li>坐标体系与依赖传递、依赖调解原则</li>
+          <li>依赖作用域 compile/provided/runtime/test/system</li>
+          <li>依赖冲突排查（mvn dependency:tree）与 exclusions 排除</li>
+          <li>BOM 与 dependencyManagement 统一版本</li>
+          <li>生命周期三套（clean/default/site）与常用插件</li>
+          <li>多模块工程：聚合与继承、parent 管理</li>
+          <li>Profile 多环境配置与属性过滤</li>
+          <li>私服 Nexus 上传与 SNAPSHOT/RELEASE 规范</li>
+        </ul>
+      </details>
+      <details open><summary>24.2 Gradle 基础（选学）</summary>
+        <ul>
+          <li>build.gradle 结构与 Groovy/Kotlin DSL</li>
+          <li>依赖管理与任务定义</li>
+          <li>与 Maven 的差异对比与迁移思路</li>
+        </ul>
+      </details>
+      <details open><summary>24.3 打包与运行</summary>
+        <ul>
+          <li>jar / war 包结构与 MANIFEST.MF</li>
+          <li>可执行 fat jar：maven-shade-plugin / assembly-plugin</li>
+          <li>Spring Boot 可执行 jar 结构浅析（非 Web 亦可作为运行载体）</li>
+          <li>jlink / jpackage 生成自定义运行时与安装包</li>
+          <li>启动脚本编写（启动、停止、日志、PID 管理）</li>
+          <li>Docker 打包镜像与容器化运行基础</li>
+          <li>JVM 参数在启动脚本中的规范配置</li>
+        </ul>
+      </details>
+      <details open><summary>24.4 发布与版本管理</summary>
+        <ul>
+          <li>语义化版本（SemVer）与版本号规范</li>
+          <li>变更日志 CHANGELOG 维护</li>
+          <li>CI 初体验：GitHub Actions 自动编译 + 跑测试 + 打包</li>
+          <li>制品归档与回滚思路</li>
+        </ul>
+      </details>
+    </article>
+
+    <div class="tipbox">
+      <b>工具实践：</b>第 18–24 章是「AI 增益」最明显的区间——让 <code>Qoder CN</code> 生成 JDBC / MyBatis 样板代码，自己专注在 SQL 与事务边界；用 <code>DeepSeek</code> 审查 Maven 依赖冲突和日志配置，逐条确认后落盘。
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= 第五部分 ================= -->
+<section class="part p5" id="p5">
+  <div class="part-head">
+    <h2>第五部分 · 工程素养与工具深化</h2>
+    <p>决定代码能不能被别人接手、能不能长期维护的部分。也是面试与晋升最容易拉开差距的地方。</p>
+  </div>
+  <div class="part-body">
+
+    <article class="chapter">
+      <h3>第 25 章 代码规范、静态扫描与设计模式<span class="tag">建议 6 天</span></h3>
+      <details open><summary>25.1 编码规范</summary>
+        <ul>
+          <li>阿里巴巴 Java 开发手册重点条目精读（命名/常量/集合/并发/异常）</li>
+          <li>方法设计规范：单一职责、参数个数、返回值设计</li>
+          <li>注释与文档规范、代码即注释的边界</li>
+          <li>包结构与分层规范（非 Web 场景的服务层划分）</li>
+        </ul>
+      </details>
+      <details open><summary>25.2 静态扫描与质量门禁</summary>
+        <ul>
+          <li>Checkstyle 规则配置与 IDEA 集成</li>
+          <li>SpotBugs / PMD 常见缺陷类型</li>
+          <li>SonarLint 本地扫描与 SonarQube 平台指标</li>
+          <li>常见坏味道：圈复杂度过高、重复代码、超长方法</li>
+          <li>把质量检查接入 Maven 构建生命周期</li>
+        </ul>
+      </details>
+      <details open><summary>25.3 设计原则</summary>
+        <ul>
+          <li>SOLID 五大原则逐条讲解与反例</li>
+          <li>DRY、KISS、YAGNI、迪米特法则、合成复用原则</li>
+          <li>高内聚低耦合的度量与重构手法</li>
+          <li>从「能跑」到「好改」的重构案例</li>
+        </ul>
+      </details>
+      <details open><summary>25.4 创建型设计模式</summary>
+        <ul>
+          <li>单例模式（饿汉、懒汉、DCL、静态内部类、枚举）</li>
+          <li>工厂方法与抽象工厂</li>
+          <li>建造者模式与链式 API</li>
+          <li>原型模式与深拷贝</li>
+        </ul>
+      </details>
+      <details open><summary>25.5 结构型设计模式</summary>
+        <ul>
+          <li>适配器、装饰器、代理（与动态代理呼应）</li>
+          <li>外观、桥接、组合</li>
+          <li>享元模式与对象池思想</li>
+        </ul>
+      </details>
+      <details open><summary>25.6 行为型设计模式</summary>
+        <ul>
+          <li>策略模式（替换大量 if-else）</li>
+          <li>模板方法、责任链</li>
+          <li>观察者、发布订阅与事件驱动</li>
+          <li>命令、状态机模式</li>
+          <li>迭代器、中介者、备忘录、访问者、解释器（认知级）</li>
+        </ul>
+      </details>
+      <details open><summary>25.7 重构实战</summary>
+        <ul>
+          <li>坏味道识别清单与对应重构手法</li>
+          <li>安全重构步骤：小步、有测试、随时可回滚</li>
+          <li>IDEA 重构快捷键全览（Extract、Inline、Move、Pull Up、Push Down）</li>
+          <li>用 AI 做重构方案对比，人工决策后执行</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 26 章 工具链深化：IDEA + Qoder CN + DeepSeek<span class="tag">建议 3 天</span></h3>
+      <details open><summary>26.1 IDEA 高阶用法</summary>
+        <ul>
+          <li>结构化搜索替换（Structural Search &amp; Replace）</li>
+          <li>全局查找用法、调用层级、数据流分析（Analyze Data Flow）</li>
+          <li>多光标、列选择、批量重命名技巧</li>
+          <li>Scratch File 与临时脚本测试</li>
+          <li>自定义 File Template 与代码模板规范化</li>
+          <li>HTTP Client 内置接口测试文件（.http）</li>
+          <li>数据库工具窗口与 SQL 编辑</li>
+        </ul>
+      </details>
+      <details open><summary>26.2 Qoder CN 深度集成</summary>
+        <ul>
+          <li>为项目配置上下文与规范约束</li>
+          <li>用 AI 完成「读源码」任务：快速理解陌生类库</li>
+          <li>批量生成 CRUD / DTO / 映射代码的模板化用法</li>
+          <li>生成单元测试并迭代修复失败用例</li>
+          <li>排查线上问题的辅助流程（贴日志、贴堆栈、要修复建议）</li>
+          <li>把 AI 输出接入自己的代码审查清单</li>
+        </ul>
+      </details>
+      <details open><summary>26.3 DeepSeek 辅助学习与开发</summary>
+        <ul>
+          <li>学习类提示词模板：讲解、类比、出题、纠错</li>
+          <li>开发类提示词模板：设计、实现、重构、测试、评审</li>
+          <li>让 AI 扮演代码评审员 / 面试官 / 结对伙伴</li>
+          <li>用 AI 生成项目脚手架与验收清单</li>
+          <li>幻觉识别清单：过时 API、不存在的类、错误版本特性</li>
+          <li>建立个人「提示词库」与「验证流程」</li>
+        </ul>
+      </details>
+      <details open><summary>26.4 AI 时代的编码习惯</summary>
+        <ul>
+          <li>AI 产出必须跑通 + 读懂 + 能讲清三原则</li>
+          <li>绝不把含敏感信息的代码粘贴到外部工具</li>
+          <li>AI 生成代码的许可证与合规风险认知</li>
+          <li>把 AI 当加速器而非替代品：基础不牢，AI 反而放大错误</li>
+        </ul>
+      </details>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= 第六部分 ================= -->
+<section class="part p6" id="p6">
+  <div class="part-head">
+    <h2>第六部分 · 综合实战与学习路线</h2>
+    <p>知识必须落到项目上才算学会。六个非 Web 实战项目 + 分阶段验收标准，学完能直接写进简历。</p>
+  </div>
+  <div class="part-body">
+
+    <article class="chapter">
+      <h3>第 27 章 综合实战项目（全部非 Web）<span class="tag">贯穿全程</span></h3>
+      <details open><summary>27.1 项目一：控制台学生/图书管理系统</summary>
+        <ul>
+          <li>覆盖知识点：类与对象、集合、异常、IO、枚举、Stream</li>
+          <li>功能设计：增删改查、条件检索、排序、统计</li>
+          <li>数据持久化：文件序列化或 JSON 落盘</li>
+          <li>验收标准：菜单闭环无崩溃、非法输入有友好提示</li>
+        </ul>
+      </details>
+      <details open><summary>27.2 项目二：多线程文件批量处理器</summary>
+        <ul>
+          <li>覆盖知识点：线程池、并发容器、IO/NIO、异常处理</li>
+          <li>需求示例：批量下载 / 批量压缩 / 批量文本统计</li>
+          <li>关键技术点：任务切分、进度统计、失败重试、优雅关闭</li>
+          <li>验收标准：1万文件无内存溢出、并发统计结果准确</li>
+        </ul>
+      </details>
+      <details open><summary>27.3 项目三：本地数据库版记账 / Todo 应用</summary>
+        <ul>
+          <li>覆盖知识点：JDBC、连接池、事务、MyBatis、JUnit</li>
+          <li>数据建模：用户、分类、记录、标签多表关系</li>
+          <li>功能：条件筛选、月度统计、导出 Excel/CSV</li>
+          <li>验收标准：关键业务方法单测覆盖率 ≥ 70%</li>
+        </ul>
+      </details>
+      <details open><summary>27.4 项目四：可发布的命令行工具</summary>
+        <ul>
+          <li>覆盖知识点：参数解析、日志、Maven 打包、启动脚本</li>
+          <li>示例：文件去重工具 / 代码行数统计工具 / 目录同步工具</li>
+          <li>交付物：可执行 fat jar + README + 使用示例</li>
+          <li>验收标准：在干净机器上双击/命令行即可运行</li>
+        </ul>
+      </details>
+      <details open><summary>27.5 项目五：简易 RPC / 消息队列原理实践</summary>
+        <ul>
+          <li>覆盖知识点：Socket、序列化、动态代理、线程池、阻塞队列</li>
+          <li>用最少代码跑通「客户端调接口 → 服务端反射执行 → 返回结果」</li>
+          <li>用阻塞队列实现内存版生产消费模型</li>
+          <li>验收标准：能画清调用链路图并讲清每层职责</li>
+        </ul>
+      </details>
+      <details open><summary>27.6 项目六：JavaFX / Swing 桌面应用（选学）</summary>
+        <ul>
+          <li>桌面开发基础：窗口、布局、事件、控件</li>
+          <li>MVC 思路组织桌面项目</li>
+          <li>与数据库/文件的集成</li>
+          <li>jpackage 打包为安装程序</li>
+        </ul>
+      </details>
+      <details open><summary>27.7 工程化交付标准</summary>
+        <ul>
+          <li>项目结构规范与 README 编写（背景、运行、结构、设计说明）</li>
+          <li>Git 提交历史清晰、分支使用规范</li>
+          <li>单元测试可一键运行、覆盖率报告可生成</li>
+          <li>CI 流水线：编译、测试、打包自动化</li>
+          <li>技术文档：架构图、核心流程图、踩坑记录</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>第 28 章 学习路线、阶段验收与面试准备<span class="tag">贯穿全程</span></h3>
+      <details open><summary>28.1 分阶段学习路线</summary>
+        <ul>
+          <li>阶段一（1–5 周）：环境 + 语法基础 + 面向对象基础</li>
+          <li>阶段二（6–10 周）：集合、异常、IO、泛型、Stream、常用类库</li>
+          <li>阶段三（11–17 周）：并发、反射与代理、JVM、现代 Java 特性</li>
+          <li>阶段四（18–24 周）：数据处理、网络、数据库与 ORM、测试、日志、构建部署</li>
+          <li>阶段五（25 周+）：设计模式、工程素养、综合项目与面试冲刺</li>
+        </ul>
+      </details>
+      <details open><summary>28.2 阶段验收标准（Gate）</summary>
+        <ul>
+          <li>Gate 1：能独立在 IDEA 建工程，用 Debug 定位一个空指针</li>
+          <li>Gate 2：不查资料手写「面向对象 + 集合 + 异常」控制台项目</li>
+          <li>Gate 3：能讲清 HashMap 扩容、线程池执行流程、GC 分代</li>
+          <li>Gate 4：能独立完成 JDBC+MyBatis 的数据持久化模块并写单测</li>
+          <li>Gate 5：能打包发布可执行程序，写出可被他人接手的文档</li>
+        </ul>
+      </details>
+      <details open><summary>28.3 算法与刷题训练</summary>
+        <ul>
+          <li>LeetCode Hot 100 分主题刷题计划（数组、字符串、链表、树、DP）</li>
+          <li>Java 手写常用数据结构：链表、栈、队列、二叉树</li>
+          <li>复杂度分析与代码模板整理</li>
+          <li>刷题复盘：写题解、归纳套路、定期重做</li>
+        </ul>
+      </details>
+      <details open><summary>28.4 面试准备</summary>
+        <ul>
+          <li>Java 基础高频题：==/equals、String、集合、异常</li>
+          <li>并发高频题：锁升级、AQS、线程池、JMM</li>
+          <li>JVM 高频题：内存结构、GC、类加载、故障排查</li>
+          <li>项目讲解模板：背景、难点、方案、结果、反思</li>
+          <li>手写代码题与开放设计题的应答结构</li>
+          <li>用 AI 模拟面试并复盘每一轮回答</li>
+        </ul>
+      </details>
+      <details open><summary>28.5 持续成长</summary>
+        <ul>
+          <li>读源码的方法：从入口找主线、忽略细节、画调用图</li>
+          <li>推荐源码阅读顺序：集合 → 并发 → JDK 工具 → 框架</li>
+          <li>关注官方文档与版本更新（JEP 列表）</li>
+          <li>建立个人知识库与代码片段库</li>
+          <li>参与开源 / 写技术博客倒逼输出</li>
+        </ul>
+      </details>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= 附录 ================= -->
+<section class="part p1" id="appendix">
+  <div class="part-head">
+    <h2>附录</h2>
+    <p>速查类内容，随时翻阅，不必按顺序学。</p>
+  </div>
+  <div class="part-body">
+    <article class="chapter">
+      <h3>附录 A SQL 基础速查</h3>
+      <details><summary>A.1 查询与更新</summary>
+        <ul>
+          <li>SELECT / WHERE / ORDER BY / LIMIT</li>
+          <li>聚合函数与 GROUP BY / HAVING</li>
+          <li>多表连接：INNER / LEFT / RIGHT JOIN</li>
+          <li>子查询与 EXISTS / IN</li>
+          <li>INSERT / UPDATE / DELETE 与安全写条件</li>
+          <li>事务：BEGIN / COMMIT / ROLLBACK</li>
+        </ul>
+      </details>
+      <details><summary>A.2 表与索引</summary>
+        <ul>
+          <li>CREATE TABLE 与常用字段类型选择</li>
+          <li>主键、唯一索引、普通索引、联合索引</li>
+          <li>ALTER TABLE 常用变更</li>
+          <li>MySQL / SQLite / PostgreSQL 的差异速记</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>附录 B 常用第三方库清单</h3>
+      <details><summary>B.1 按用途分类</summary>
+        <ul>
+          <li>JSON：Jackson、Gson、Fastjson2</li>
+          <li>工具：Hutool、Apache Commons、Guava</li>
+          <li>数据库：HikariCP、Druid、MyBatis、MyBatis-Plus</li>
+          <li>日志：SLF4J + Logback / Log4j2</li>
+          <li>测试：JUnit 5、Mockito、AssertJ</li>
+          <li>Excel/CSV：EasyExcel、OpenCSV</li>
+          <li>网络：OkHttp、Netty</li>
+          <li>代码简化：Lombok、MapStruct</li>
+        </ul>
+      </details>
+      <details><summary>B.2 选型与版本建议</summary>
+        <ul>
+          <li>优先选择维护活跃、社区大的库</li>
+          <li>保持版本统一（用 BOM / dependencyManagement）</li>
+          <li>定期用 dependency:tree 排查冲突与重复依赖</li>
+          <li>警惕安全漏洞通告（CVE）与过期版本</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="chapter">
+      <h3>附录 C 版本与工具选型建议</h3>
+      <details><summary>C.1 环境组合推荐</summary>
+        <ul>
+          <li>JDK：Temurin 17（LTS）为主，进阶可加 21</li>
+          <li>IDE：IntelliJ IDEA（Community 足够入门，Ultimate 更全）</li>
+          <li>构建：Maven（生态最广），Gradle 作为第二步了解</li>
+          <li>AI 助手：Qoder CN（编码期）+ DeepSeek（学习与评审期）</li>
+          <li>数据库：本地 MySQL 或 SQLite（零配置，适合练手）</li>
+          <li>版本控制：Git + GitHub / Gitee</li>
+        </ul>
+      </details>
+      <details><summary>C.2 学习节奏建议</summary>
+        <ul>
+          <li>每天至少 1 小时有效编码，避免只看不写</li>
+          <li>每周至少完成一个小练习，每月一个模块级小项目</li>
+          <li>每章结束做一次「闭卷复述 + 手写代码」自测</li>
+          <li>遇到问题先自己定位 30 分钟，再用 AI 辅助</li>
+        </ul>
+      </details>
+    </article>
+  </div>
+</section>
+
+<footer>
+  Java 系统学习提纲 · 三级目录（章 / 节 / 知识点）· 不含 Java Web<br>
+  工具链：IntelliJ IDEA · Qoder CN · DeepSeek &nbsp;|&nbsp; 建议按部分顺序推进，每章配合手敲代码与自测
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('toggleAll');
+  btn.addEventListener('click', function(){
+    var all = document.querySelectorAll('details');
+    var anyClosed = Array.prototype.some.call(all, function(d){ return !d.open; });
+    Array.prototype.forEach.call(all, function(d){ d.open = anyClosed; });
+    btn.textContent = anyClosed ? '全部折叠' : '全部展开';
+  });
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('details').forEach(function(d){ d.open = true; });
+  });
+  // 统计
+  var secs = document.querySelectorAll('details').length;
+  var pts = document.querySelectorAll('details > ul > li').length;
+  var a = document.querySelector('.c-sec'), b = document.querySelector('.c-pt');
+  if(a) a.textContent = secs;
+  if(b) b.textContent = pts;
+})();
+</script>
+
+
+</main>
+<footer class="doc-foot">
+  <div class="doc-foot-in"><span>© 2026 Java 程序设计课程教学网 · <b>李维勇</b>（liwy@njcit.cn） 版权所有</span><span>Copyright © 2026 Li Weiyong (liwy@njcit.cn). All rights reserved.</span></div>
+</footer>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="dc-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="dc-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+</svg>
+<script>
+(function () {
+  function apply() {
+    var u = /[?&]theme=(dark|light)/.exec(location.search);
+    var t = u ? u[1] : null;
+    if (!t) { try { t = localStorage.getItem('hos-theme'); } catch (e) {} }
+    document.documentElement.dataset.theme = (t === 'dark' || t === 'light') ? t : 'light';
+  }
+  apply();
+  var btn = document.getElementById('themeToggleDoc');
+  if (btn) btn.addEventListener('click', function () {
+    var d = document.documentElement.dataset.theme === 'dark';
+    document.documentElement.dataset.theme = d ? 'light' : 'dark';
+    try { localStorage.setItem('hos-theme', d ? 'light' : 'dark'); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

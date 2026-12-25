@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>课程学习 · Java 程序设计</title>
+<link rel="stylesheet" href="css/player.css" />
+</head>
+<body>
+
+<!-- ========== 主播放器卡片 ========== -->
+<main class="player-shell">
+  <div class="player-card">
+
+    <!-- 卡片内一体化导航条 -->
+    <div class="player-nav">
+      <a class="back" href="index.html"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>返回课程首页</a>
+      <div class="player-crumb"><span class="pc-tag">Java 课程学习</span><span id="crumbs">第 1 章 / 一学习目标</span></div>
+      <div class="player-nav-actions">
+        <button class="tbtn" id="themeTogglePlayer" type="button" aria-label="切换深浅主题" title="切换主题">
+          <svg class="ic-sun"><use href="#pi-sun"/></svg><svg class="ic-moon"><use href="#pi-moon"/></svg>
+        </button>
+        <button class="tbtn" id="menuTogglePlayer" type="button" aria-label="打开课程目录" title="课程目录">
+          <svg><use href="#pi-menu"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 左侧课程路径 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="side-head">
+        <h2>课程内容</h2>
+        <p>选择章节与小节，开始今天的学习。</p>
+      </div>
+
+      <div class="progress-card">
+        <div class="pc-row"><span>学习进度</span><b id="progressFrac">00 / 226 节</b></div>
+        <div class="pc-bar"><i id="progressBar" style="width:0%"></i></div>
+        <div class="pc-foot"><span id="progressPct">已完成 0%</span><a href="#" id="keepGoing">继续学习 <svg><use href="#pi-arrow"/></svg></a></div>
+      </div>
+
+      <div class="side-tabs" role="tablist">
+        <button class="side-tab active" role="tab" aria-selected="true" data-tab="path">学习路径</button>
+        <button class="side-tab" role="tab" aria-selected="false" data-tab="learners">学习者</button>
+        <button class="side-tab" role="tab" aria-selected="false" data-tab="discuss">讨论</button>
+      </div>
+
+      <div class="chapter-list" id="chapterList"><!-- JS 渲染 22 章手风琴 --></div>
+
+      <div class="side-panel" id="sideLearners" hidden>
+        <div class="sp-note">以下为演示数据，用于展示学习者面板的信息结构。</div>
+        <div class="learner-summary">
+          <div class="ls-avatars"><span>李</span><span>王</span><span>张</span><span>陈</span><span>+18</span></div>
+          <div><b>22 位同学</b><small>正在学习这门课程</small></div>
+        </div>
+        <div class="learner-list" id="learnerList"></div>
+      </div>
+
+      <div class="side-panel" id="sideDiscuss" hidden>
+        <div class="discuss-list" id="discussList"></div>
+        <form class="discuss-form" id="discussForm">
+          <textarea id="discussInput" rows="3" placeholder="写下你对本节的问题或想法…" maxlength="500"></textarea>
+          <div class="df-foot"><span id="discussCount">0 / 500</span><button type="submit" class="df-send">发布</button></div>
+        </form>
+        <div class="discuss-tip">评论保存在当前浏览器，按小节独立存储。</div>
+      </div>
+    </aside>
+
+    <!-- 右侧内容区 -->
+    <section class="content">
+      <div class="content-head">
+        <div class="content-label">本节内容</div>
+        <div class="content-actions">
+          <button class="ca-btn" id="prevBtn" type="button" title="上一节"><svg><use href="#pi-left"/></svg></button>
+          <button class="ca-btn" id="nextBtn" type="button" title="下一节"><svg><use href="#pi-right"/></svg></button>
+          <span class="ca-sep"></span>
+          <button class="ca-btn" id="printBtn" type="button" title="打印本节"><svg><use href="#pi-print"/></svg></button>
+        </div>
+      </div>
+
+      <!-- 教材原文注入点：本节 section 的 HTML 原样放入 -->
+      <article class="lesson-body" id="lessonBody"></article>
+
+      <div class="bottom-tabs">
+        <div class="bt-head" role="tablist">
+          <button class="bt active" role="tab" aria-selected="true" data-bt="content">本节内容</button>
+          <button class="bt" role="tab" aria-selected="false" data-bt="notes">本节笔记</button>
+          <button class="bt" role="tab" aria-selected="false" data-bt="resources">配套资源</button>
+        </div>
+        <div class="bt-body">
+          <div class="bt-panel active" data-panel="content">
+            <p>上方为教材原文（含语法高亮与复制按钮），内容与纸质教材一致。</p>
+          </div>
+          <div class="bt-panel" data-panel="notes">
+            <div class="notes-wrap">
+              <div class="notes-bar">
+                <span class="nb-title">本节笔记 <small id="noteStatus">自动保存到本地</small></span>
+                <span class="nb-actions">
+                  <button type="button" id="noteExport" class="nb-btn">导出 .md</button>
+                  <button type="button" id="noteClear" class="nb-btn danger">清空</button>
+                </span>
+              </div>
+              <textarea id="noteInput" class="notes-input" placeholder="记下这节的要点、疑问或心得…（支持 Markdown 文本，自动保存）"></textarea>
+              <div class="notes-foot"><span id="noteCount">0 字</span><span>存储于此浏览器 · 按小节独立</span></div>
+            </div>
+          </div>
+          <div class="bt-panel" data-panel="resources">
+            <div class="res-head"><b>本节配套资源</b><span id="resCount">自动从教材内容提取</span></div>
+            <div class="res-grid" id="resGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<button class="back-top" id="backTop" type="button" aria-label="返回顶部"><svg><use href="#pi-up"/></svg></button>
+<div class="scrim" id="scrim"></div>
+
+<!-- 图标 -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="pi-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="pi-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="pi-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="pi-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="pi-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="pi-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="pi-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></symbol>
+  <symbol id="pi-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="pi-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="pi-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9V3z"/></symbol>
+  <symbol id="pi-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="pi-spark" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h4M18 12h4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/><circle cx="12" cy="12" r="3"/></symbol>
+  <!-- 八节目录图标 -->
+  <symbol id="pi-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="pi-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+  <symbol id="pi-tools" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5.2 5.2L21 16l-5 5-4.3-4.3a4 4 0 0 1-5.2-5.2L9 14l3-3-2.5-2.5a4 4 0 0 1 5-2z"/><path d="M4 4l5 5"/></symbol>
+  <symbol id="pi-terminal" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="m6.5 9 3 3-3 3M12.5 15h5"/></symbol>
+  <symbol id="pi-summary" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3V2h8v1M8 9h8M8 13h8M8 17h5"/></symbol>
+  <symbol id="pi-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2-2.5 3.8"/><circle cx="12" cy="17" r=".6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pi-chev-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="pi-note" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="pi-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></symbol>
+  <symbol id="pi-file" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/></symbol>
+  <symbol id="pi-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="pi-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+  <symbol id="pi-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
+</svg>
+
+<script src="data/player-data.js"></script>
+<script src="js/player.js"></script>
+</body>
+</html>

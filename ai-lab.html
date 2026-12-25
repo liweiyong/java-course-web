@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI 加油站 · Java 程序设计</title>
+<link rel="stylesheet" href="css/ai-lab.css" />
+</head>
+<body>
+
+<header class="ai-topbar">
+  <a class="back" href="index.html"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>返回课程首页</a>
+  <div class="ai-top-title">AI 加油站<span>· Java 程序设计课程智能体</span></div>
+  <div class="ai-top-actions">
+    <button class="icon-btn" id="themeToggleAI" type="button" aria-label="切换深浅主题" title="切换主题">
+      <svg class="ic-sun"><use href="#ai-sun"/></svg><svg class="ic-moon"><use href="#ai-moon"/></svg>
+    </button>
+    <button class="icon-btn" id="settingsBtn" type="button" aria-label="接入设置" title="接入设置">
+      <svg><use href="#ai-setting"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="ai-shell">
+  <aside class="ai-side">
+    <div class="ai-side-head">
+      <h2>智能体</h2>
+      <p>选择模式与知识范围</p>
+    </div>
+
+    <div class="mode-switch" role="tablist">
+      <button class="mode active" type="button" data-mode="local" role="tab" aria-selected="true">
+        <span class="mode-ico"><svg><use href="#ai-spark"/></svg></span>
+        <span><b>本地智能体</b><small>基于教材索引 · 离线可用</small></span>
+      </button>
+      <button class="mode" type="button" data-mode="deepseek" role="tab" aria-selected="false">
+        <span class="mode-ico"><svg><use href="#ai-link"/></svg></span>
+        <span><b>DeepSeek</b><small>需自配 API Key</small></span>
+      </button>
+    </div>
+
+    <div class="side-block">
+      <h3>知识范围</h3>
+      <select id="chapterScope" aria-label="选择知识范围">
+        <option value="all">全书 28 章 · 226 节</option>
+      </select>
+      <p class="side-hint">本地模式会在所选章节内检索教材原文并标注出处。</p>
+    </div>
+
+    <div class="side-block">
+      <h3>快捷提问</h3>
+      <div class="prompt-list" id="promptList">
+        <button type="button" data-q="运行程序报 NullPointerException，怎么定位？">报错：NullPointerException</button>
+        <button type="button" data-q="编译报 cannot find symbol，应该查哪里？">报错：cannot find symbol</button>
+        <button type="button" data-q="MyBatis 报 Invalid bound statement (not found) 怎么办？">报错：MyBatis 绑定失败</button>
+        <button type="button" data-q="帮我写一个 JDBC 查询 SQLite 的最小示例">写代码：JDBC 查询</button>
+        <button type="button" data-q="帮我写一个 JavaFX 窗口的最小示例">写代码：JavaFX 窗口</button>
+        <button type="button" data-q="ArrayList 和 HashMap 有什么区别？">概念：ArrayList 与 HashMap</button>
+        <button type="button" data-q="重载和重写有什么区别？">概念：重载与重写</button>
+        <button type="button" data-q="JDK 17 和 JDK 8 有什么区别？JavaFX 为什么要单独引依赖？">版本：JDK 17 与 JavaFX</button>
+        <button type="button" data-q="课程里用的 MyBatis 和依赖版本是多少？">版本：教材依赖口径</button>
+        <button type="button" data-q="给我一道本章练习题">给我一道本章练习题</button>
+      </div>
+    </div>
+
+    <div class="side-note">回答按"结论 → 代码 → 操作 → 来源 → 追问"五段输出，可切换简明/详细。知识范围：L2 教材 28 章 226 节原文 + 附录 H 实机报错库（默认口径）；L1 官方文档与 L3 社区需自行核验，不凭记忆编造 API。本地模式不上传提问。</div>
+  </aside>
+
+  <section class="ai-main">
+    <div class="chat-head">
+      <span class="chat-avatar"><svg><use href="#ai-spark"/></svg></span>
+      <div class="chat-title"><b id="agentName">课程助学智能体</b><small id="agentStatus">本地知识库 · 226 节教材 + 附录 H 报错库已就绪</small></div>
+      <span class="ctx-chip" id="ctxChip" hidden title="当前学习位置"></span>
+      <button class="text-btn" id="clearChat" type="button">清空对话</button>
+    </div>
+
+    <div class="chat-log" id="chatLog" aria-live="polite"></div>
+
+    <div class="ai-disclaimer" role="note">AI 回答仅供学习参考，代码请以教材与 JDK 17 实机编译运行结果为准。</div>
+
+    <form class="chat-compose" id="chatForm">
+      <textarea id="chatInput" rows="3" placeholder="问一个关于课程的问题，或粘贴代码让我讲解…（Enter 发送，Shift+Enter 换行）"></textarea>
+      <div class="compose-foot">
+        <span class="compose-left">
+          <span id="charCount">0 字</span>
+          <span class="depth-switch" role="group" aria-label="回答详略">
+            <button type="button" class="depth active" data-depth="brief" aria-pressed="true">简明</button>
+            <button type="button" class="depth" data-depth="detail" aria-pressed="false">详细</button>
+          </span>
+        </span>
+        <span class="compose-actions">
+          <button class="text-btn" id="copyLast" type="button">复制上一条</button>
+          <button class="send-btn" id="sendBtn" type="submit">发送<svg><use href="#ai-arrow"/></svg></button>
+        </span>
+      </div>
+    </form>
+  </section>
+</main>
+
+<div class="modal" id="settingsModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-head"><h3 id="settingsTitle">DeepSeek 接入设置</h3><button class="icon-btn" id="closeSettings" type="button" aria-label="关闭">×</button></div>
+    <p class="modal-note">本地智能体无需任何配置。要使用 DeepSeek，请填写密钥；浏览器直连可能受接口 CORS 限制，失败时可使用 <a href="https://chat.deepseek.com" target="_blank" rel="noopener">DeepSeek 官方对话页</a> 或自建代理地址。</p>
+    <label>API Key<input type="password" id="dsKey" placeholder="sk-…" autocomplete="off" /></label>
+    <label>接口地址<input type="text" id="dsUrl" value="https://api.deepseek.com/v1/chat/completions" /></label>
+    <label>模型<input type="text" id="dsModel" value="deepseek-chat" /></label>
+    <div class="modal-foot"><button class="text-btn" id="resetSettings" type="button">重置</button><button class="send-btn" id="saveSettings" type="button">保存设置</button></div>
+  </div>
+</div>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="ai-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="ai-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="ai-setting" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21h-4v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.1 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3v-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.1 7 6.9 4.2l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.6V3h4v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.9 7l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.6 1H21v4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="ai-spark" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h4M18 12h4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="ai-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></symbol>
+  <symbol id="ai-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="ai-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+</svg>
+
+<script src="data/ai-knowledge.js"></script>
+<script src="data/ai-agent-rules.js"></script>
+<script src="data/ai-official-kb.js"></script>
+<script src="js/ai-lab.js"></script>
+</body>
+</html>
